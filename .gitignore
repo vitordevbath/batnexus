@@ -1,0 +1,27 @@
+# Briefing do Claude Code — nunca sobe pro GitHub
+CLAUDE.md
+GIT_SETUP.md
+
+# Configuração local
+config/local.php
+
+# Engine compilada (recompilar localmente com g++)
+engine/tracker
+engine/tracker.exe
+engine/*.o
+
+# TypeScript output — committed são os .ts, não os .js
+# (comente a linha abaixo se quiser commitar os .js compilados também)
+# public/assets/js/
+
+# XAMPP / sistema
+.DS_Store
+Thumbs.db
+*.log
+
+# ngrok
+*.ngrok-authtoken
+
+# editores
+.vscode/
+.idea/
