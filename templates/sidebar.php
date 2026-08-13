@@ -21,17 +21,26 @@ $renderBnNav = function () use ($bnNavItems, $activePage): void {
         $href = $pageKey === 'overview' ? '/dashboard.php' : "/dashboard.php?page={$pageKey}";
         echo '<li class="nav-item">';
         echo "<a class=\"nav-link bn-nav-link {$isActive}\" href=\"" . htmlspecialchars($href) . "\" data-page=\"" . htmlspecialchars($pageKey) . "\">";
-        echo "<i class=\"bi {$icon}\"></i>" . htmlspecialchars($label);
+        echo "<i class=\"bi {$icon}\"></i><span class=\"bn-nav-label\">" . htmlspecialchars($label) . '</span>';
         echo '</a></li>';
     }
 };
 ?>
 
 <!-- Desktop sidebar -->
-<aside class="col-md-3 col-lg-2 d-none d-md-block bn-sidebar p-3">
-  <ul class="nav flex-column">
+<aside class="col-md-3 col-lg-2 d-none d-md-flex flex-column bn-sidebar p-3" id="bn-sidebar-aside">
+  <ul class="nav flex-column position-relative" id="bn-sidebar-nav">
+    <span class="bn-nav-indicator" id="bn-nav-indicator"></span>
     <?php $renderBnNav(); ?>
   </ul>
+  <button
+    type="button"
+    class="btn btn-sm btn-outline-light bn-sidebar-collapse-toggle mt-auto"
+    id="bn-sidebar-collapse-toggle"
+    aria-label="Recolher menu"
+  >
+    <i class="bi bi-chevron-left"></i>
+  </button>
 </aside>
 
 <!-- Mobile offcanvas sidebar (Bootstrap 5 component) -->
@@ -47,4 +56,4 @@ $renderBnNav = function () use ($bnNavItems, $activePage): void {
   </div>
 </div>
 
-<main class="col-md-9 col-lg-10 ms-sm-auto">
+<main class="col-md-9 col-lg-10 ms-sm-auto bn-main-col">

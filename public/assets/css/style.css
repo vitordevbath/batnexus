@@ -83,13 +83,60 @@ a {
   background-color: rgba(245, 197, 24, 0.12);
   color: var(--bn-gold);
   font-weight: 600;
-  border-left: 3px solid var(--bn-gold);
 }
 
 .bn-sidebar .nav-link i {
   width: 20px;
   text-align: center;
   margin-right: 0.5rem;
+}
+
+/* #bn-sidebar-aside's width is driven by JS (GSAP) when collapsing —
+   .bn-main-col picks up whatever space that frees, instead of
+   Bootstrap's fixed col-md-9/col-lg-10 percentage. */
+.bn-main-col {
+  flex: 1 1 auto !important;
+  max-width: 100% !important;
+  min-width: 0;
+}
+
+#bn-sidebar-aside {
+  overflow: hidden;
+  will-change: width;
+}
+
+#bn-sidebar-nav {
+  overflow: hidden;
+}
+
+.bn-nav-indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  background-color: var(--bn-gold);
+  border-radius: 0 3px 3px 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bn-sidebar-collapse-toggle {
+  align-self: center;
+  border-color: var(--bn-border);
+}
+
+.bn-sidebar--collapsed .bn-nav-label {
+  display: none;
+}
+
+.bn-sidebar--collapsed .nav-link {
+  text-align: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.bn-sidebar--collapsed .nav-link i {
+  margin-right: 0;
 }
 
 /* ---------- Content area ---------- */

@@ -30,6 +30,9 @@ $user = current_user();
     </a>
 
     <div class="ms-auto d-flex align-items-center gap-3">
+      <button type="button" class="btn btn-sm btn-outline-light" id="bn-sound-toggle" aria-label="Ativar sons da interface" title="Sons da interface">
+        <i class="bi bi-volume-mute"></i>
+      </button>
       <span class="text-bn-muted d-none d-sm-inline">
         <i class="bi bi-person-circle me-1"></i><?= htmlspecialchars($user['nome'] ?? '') ?>
         <span class="badge bg-secondary ms-1"><?= htmlspecialchars($user['cargo'] ?? '') ?></span>
