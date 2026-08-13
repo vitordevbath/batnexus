@@ -7,6 +7,15 @@ export function byId<T extends HTMLElement>(id: string): T | null {
     return document.getElementById(id) as T | null;
 }
 
+/**
+ * Reads a CSS custom property from :root at runtime, so animation/
+ * canvas/chart colors have a single source of truth (style.css)
+ * instead of duplicating hex values into TypeScript.
+ */
+export function getCssVar(name: string): string {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
 export function formatCurrencyBRL(value: number): string {
     return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 }
