@@ -1,0 +1,17 @@
+<?php
+/**
+ * Local DB credentials template. Copy this file to config/local.php
+ * (gitignored, never committed) and adjust for your machine.
+ *
+ *   cp config/local.php.example config/local.php
+ *
+ * config/db.php requires config/local.php automatically.
+ */
+
+return [
+    'host'    => 'localhost',
+    'dbname'  => 'batnexus_db',
+    'charset' => 'utf8mb4',
+    'user'    => 'root',
+    'pass'    => '',
+];

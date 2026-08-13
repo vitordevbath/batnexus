@@ -37,10 +37,18 @@ Demo login after seeding: **admin / admin123**
 
 ### 2. Backend
 
+```bash
+cp config/local.php.example config/local.php
+```
+
+Edit `config/local.php` with your local MariaDB credentials (the
+example defaults to `root` with no password, matching a default XAMPP
+setup). This file is gitignored — never commit it. `config/db.php`
+loads it automatically and refuses to connect with a clear JSON error
+if it's missing.
+
 Point XAMPP's Apache (port 8080) at this project's `public/` directory
 as the document root, then start Apache from the XAMPP control panel.
-`config/db.php` assumes `root` with no password, matching the default
-local XAMPP MariaDB setup.
 
 ### 3. C++ tracking engine
 
