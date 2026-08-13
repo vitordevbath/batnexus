@@ -1,0 +1,176 @@
+/* ==========================================================
+   BatNexus — Dark Premium Theme
+   Base: #0a0a0f | Gold: #f5c518 | Neon Green: #00ff88 | Neon Blue: #00b4ff
+   ========================================================== */
+
+:root {
+  --bn-black: #0a0a0f;
+  --bn-black-soft: #131320;
+  --bn-black-card: #16161f;
+  --bn-border: #24242f;
+  --bn-gold: #f5c518;
+  --bn-green: #00ff88;
+  --bn-blue: #00b4ff;
+  --bn-text: #e8e8ef;
+  --bn-text-muted: #9797a6;
+  --bn-danger: #ff4d6d;
+}
+
+body {
+  background-color: var(--bn-black);
+  color: var(--bn-text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--bn-blue);
+}
+
+/* ---------- Navbar ---------- */
+.bn-navbar {
+  background-color: var(--bn-black-soft);
+  border-bottom: 1px solid var(--bn-border);
+}
+
+.bn-brand {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--bn-gold) !important;
+}
+
+.bn-brand .bn-brand-dot {
+  color: var(--bn-green);
+}
+
+/* ---------- Sidebar ---------- */
+.bn-sidebar {
+  background-color: var(--bn-black-soft);
+  border-right: 1px solid var(--bn-border);
+  min-height: calc(100vh - 56px);
+}
+
+.bn-sidebar .nav-link {
+  color: var(--bn-text-muted);
+  border-radius: 8px;
+  margin-bottom: 4px;
+  padding: 0.6rem 0.9rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.bn-sidebar .nav-link:hover {
+  background-color: rgba(245, 197, 24, 0.08);
+  color: var(--bn-gold);
+}
+
+.bn-sidebar .nav-link.active {
+  background-color: rgba(245, 197, 24, 0.12);
+  color: var(--bn-gold);
+  font-weight: 600;
+  border-left: 3px solid var(--bn-gold);
+}
+
+.bn-sidebar .nav-link i {
+  width: 20px;
+  text-align: center;
+  margin-right: 0.5rem;
+}
+
+/* ---------- Content area ---------- */
+.content-area {
+  padding: 1.75rem;
+}
+
+/* ---------- Cards ---------- */
+.bn-card {
+  background-color: var(--bn-black-card);
+  border: 1px solid var(--bn-border);
+  border-radius: 12px;
+}
+
+.bn-card .card-header {
+  background-color: transparent;
+  border-bottom: 1px solid var(--bn-border);
+  font-weight: 600;
+}
+
+.bn-kpi-value {
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+.bn-kpi-gold   { color: var(--bn-gold); }
+.bn-kpi-green  { color: var(--bn-green); }
+.bn-kpi-blue   { color: var(--bn-blue); }
+
+/* ---------- Tables ---------- */
+.table.bn-table {
+  --bs-table-bg: var(--bn-black-card);
+  --bs-table-color: var(--bn-text);
+  --bs-table-border-color: var(--bn-border);
+}
+
+/* ---------- Badges (status) ---------- */
+.badge.bn-status-pendente     { background-color: #4a4a5a; }
+.badge.bn-status-em_preparo   { background-color: var(--bn-blue); color: #001b26; }
+.badge.bn-status-em_transito  { background-color: var(--bn-gold); color: #241d00; }
+.badge.bn-status-entregue     { background-color: var(--bn-green); color: #002313; }
+.badge.bn-status-cancelado    { background-color: var(--bn-danger); }
+
+/* ---------- Login page ---------- */
+.bn-login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, #14141f 0%, var(--bn-black) 70%);
+}
+
+.bn-login-card {
+  background-color: var(--bn-black-card);
+  border: 1px solid var(--bn-border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 0 40px rgba(245, 197, 24, 0.06);
+}
+
+/* ---------- Forms ---------- */
+.form-control,
+.form-select {
+  background-color: var(--bn-black-soft);
+  border: 1px solid var(--bn-border);
+  color: var(--bn-text);
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--bn-black-soft);
+  color: var(--bn-text);
+  border-color: var(--bn-gold);
+  box-shadow: 0 0 0 0.2rem rgba(245, 197, 24, 0.15);
+}
+
+.btn-bn-gold {
+  background-color: var(--bn-gold);
+  border-color: var(--bn-gold);
+  color: #1a1400;
+  font-weight: 600;
+}
+
+.btn-bn-gold:hover {
+  background-color: #ffd84a;
+  border-color: #ffd84a;
+  color: #1a1400;
+}
+
+/* ---------- Map ---------- */
+#bn-tracking-map {
+  height: 480px;
+  border-radius: 12px;
+  border: 1px solid var(--bn-border);
+}
+
+/* ---------- Utility ---------- */
+.text-bn-muted { color: var(--bn-text-muted); }
