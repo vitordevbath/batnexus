@@ -1,6 +1,9 @@
 import { apiDelete, apiGet, apiPost, apiPut } from './api.js';
 import { byId, escapeHtml, showToast } from './dom.js';
+import { renderSkeletonRows } from './skeleton.js';
 import type { Cliente } from './types.js';
+
+const CLIENTES_TABLE_COLUMNS = 6;
 
 let lastLoadedClientes: Cliente[] = [];
 let searchDebounceTimer: number | undefined;
@@ -53,6 +56,12 @@ function renderClientesTable(clientes: Cliente[]): void {
 async function loadAndRenderClientes(): Promise<void> {
     const searchInput = byId<HTMLInputElement>('filtro-busca-cliente');
     const search = searchInput ? searchInput.value.trim() : '';
+
+    const tbody = byId<HTMLTableSectionElement>('clientes-table-body');
+    if (tbody) {
+        renderSkeletonRows(tbody, CLIENTES_TABLE_COLUMNS);
+    }
+
     const clientes = await fetchClientes(search);
     renderClientesTable(clientes);
     lastLoadedClientes = clientes;

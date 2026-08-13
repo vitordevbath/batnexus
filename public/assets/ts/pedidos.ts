@@ -1,6 +1,9 @@
 import { apiDelete, apiGet, apiPost, apiPut } from './api.js';
 import { byId, escapeHtml, formatCurrencyBRL, formatDateTimeBR, showToast } from './dom.js';
+import { renderSkeletonRows } from './skeleton.js';
 import type { Cliente, Entregador, Pedido, PedidoItemInput, PedidoStatus } from './types.js';
+
+const PEDIDOS_TABLE_COLUMNS = 7;
 
 const STATUS_LABELS: Record<PedidoStatus, string> = {
     pendente: 'Pendente',
@@ -93,6 +96,12 @@ function renderPedidosTable(pedidos: Pedido[]): void {
 async function loadAndRenderPedidos(): Promise<void> {
     const filterSelect = byId<HTMLSelectElement>('filtro-status-pedido');
     const status = filterSelect ? filterSelect.value : '';
+
+    const tbody = byId<HTMLTableSectionElement>('pedidos-table-body');
+    if (tbody) {
+        renderSkeletonRows(tbody, PEDIDOS_TABLE_COLUMNS);
+    }
+
     const pedidos = await fetchPedidos(status);
     renderPedidosTable(pedidos);
 }

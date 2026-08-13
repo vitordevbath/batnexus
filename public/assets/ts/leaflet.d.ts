@@ -32,8 +32,18 @@ declare namespace L {
         setLatLngs(latlngs: LatLngTuple[]): Polyline;
     }
 
+    interface DivIcon {}
+
+    interface DivIconOptions {
+        className?: string;
+        html?: string;
+        iconSize?: [number, number];
+        iconAnchor?: [number, number];
+    }
+
     function map(elementId: string, options?: MapOptions): LeafletMap;
     function tileLayer(urlTemplate: string, options?: Record<string, unknown>): TileLayer;
     function marker(latlng: LatLngTuple, options?: Record<string, unknown>): Marker;
     function polyline(latlngs: LatLngTuple[], options?: Record<string, unknown>): Polyline;
+    function divIcon(options: DivIconOptions): DivIcon;
 }

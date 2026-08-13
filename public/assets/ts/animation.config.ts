@@ -96,7 +96,11 @@ export interface CounterConfig {
 export const COUNTER: CounterConfig = {
     durationMs: 1200,
     easing: 'easeOutExpo',
-    round: 1,
+    // A divisor, not a boolean: 100 preserves 2 decimals for currency
+    // counters. Formatters still round on their own too (formatCurrencyBRL
+    // via Intl, integer counters via Math.round), so this only controls
+    // how granular the tween looks mid-animation, not final correctness.
+    round: 100,
 };
 
 export interface ToastAnimationConfig {

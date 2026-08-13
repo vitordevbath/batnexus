@@ -10,8 +10,9 @@
         <span>Eventos por Hora (últimas 24h)</span>
       </div>
       <div class="card-body">
-        <div id="security-hourly-chart" class="d-flex align-items-end gap-1" style="height: 160px;">
-          <span class="text-bn-muted small">Carregando...</span>
+        <div class="bn-chart-wrap">
+          <canvas id="security-hourly-chart"></canvas>
+          <p class="text-bn-muted small mb-0 d-none" id="security-hourly-empty">Nenhum dado registrado.</p>
         </div>
       </div>
     </div>

@@ -38,9 +38,10 @@
     <div class="bn-card card h-100">
       <div class="card-header">Pedidos por Status</div>
       <div class="card-body">
-        <ul class="list-group list-group-flush" id="status-breakdown-list">
-          <li class="list-group-item bg-transparent text-bn-muted">Carregando...</li>
-        </ul>
+        <div class="bn-chart-wrap">
+          <canvas id="status-breakdown-chart"></canvas>
+          <p class="text-bn-muted small mb-0 d-none" id="status-breakdown-empty">Nenhum dado registrado.</p>
+        </div>
       </div>
     </div>
   </div>

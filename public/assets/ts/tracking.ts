@@ -12,6 +12,18 @@ let currentMarker: L.Marker | null = null;
 let pollTimer: number | undefined;
 let selectDebounceTimer: number | undefined;
 
+// A dark tile set (CartoDB, free, no API key) so the map blends with
+// the rest of the dashboard instead of a bright default OSM style.
+const DARK_TILE_URL = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
+const DARK_TILE_ATTRIBUTION =
+    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';
+
+const PULSE_MARKER_ICON = L.divIcon({
+    className: 'bn-map-marker',
+    iconSize: [14, 14],
+    iconAnchor: [7, 7],
+});
+
 function ensureMapInitialized(): L.LeafletMap | null {
     const mapEl = document.getElementById('bn-tracking-map');
     if (!mapEl) {
@@ -22,8 +34,10 @@ function ensureMapInitialized(): L.LeafletMap | null {
     }
 
     map = L.map('bn-tracking-map', { center: DEFAULT_CENTER, zoom: 13 }).setView(DEFAULT_CENTER, 13);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenStreetMap contributors',
+    L.tileLayer(DARK_TILE_URL, {
+        attribution: DARK_TILE_ATTRIBUTION,
+        subdomains: 'abcd',
+        maxZoom: 20,
     }).addTo(map);
 
     return map;
@@ -118,7 +132,9 @@ function renderMap(data: TrackingData): void {
     }
 
     if (currentMarker === null) {
-        currentMarker = L.marker(lastPoint).addTo(currentMap).bindPopup('Posição atual do entregador');
+        currentMarker = L.marker(lastPoint, { icon: PULSE_MARKER_ICON })
+            .addTo(currentMap)
+            .bindPopup('Posição atual do entregador');
     } else {
         currentMarker.setLatLng(lastPoint);
     }
