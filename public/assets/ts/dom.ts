@@ -1,3 +1,6 @@
+import { TOAST_SPRING } from './animation.config.js';
+import { playTone } from './sound.js';
+
 /**
  * Small DOM helpers shared across pages. No `!` non-null assertions
  * anywhere — every caller must handle the null case explicitly.
@@ -69,6 +72,13 @@ export function showToast(message: string, variant: 'success' | 'danger' = 'succ
     flexWrapper.appendChild(closeBtn);
     toastEl.appendChild(flexWrapper);
     container.appendChild(toastEl);
+
+    gsap.fromTo(
+        toastEl,
+        { x: TOAST_SPRING.xStart, opacity: 0 },
+        { x: 0, opacity: 1, duration: TOAST_SPRING.duration, ease: TOAST_SPRING.ease }
+    );
+    playTone(variant === 'success' ? 'success' : 'error');
 
     window.setTimeout(() => toastEl.remove(), 4000);
 }

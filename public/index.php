@@ -37,6 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
   <div class="bn-login-wrapper">
+    <canvas id="bn-particles-canvas" class="bn-particles-canvas"></canvas>
     <div class="bn-login-card">
       <div class="text-center mb-4">
         <h2 class="bn-brand mb-0">Bat<span class="bn-brand-dot">Nexus</span></h2>
@@ -62,5 +63,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       </form>
     </div>
   </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script type="module" src="/assets/js/login.js"></script>
 </body>
 </html>

@@ -126,6 +126,74 @@ a {
   --bs-table-border-color: var(--bn-border);
 }
 
+.table.bn-table tbody tr {
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.table.bn-table tbody tr:hover {
+  background-color: rgba(245, 197, 24, 0.06);
+  box-shadow: inset 3px 0 0 var(--bn-gold);
+}
+
+/* ---------- Buttons: ripple ---------- */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.bn-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: scale(0);
+  opacity: 0.45;
+  pointer-events: none;
+  animation-name: bn-ripple-expand;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
+
+@keyframes bn-ripple-expand {
+  to {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* ---------- Custom cursor (desktop, fine pointer only) ---------- */
+body.bn-cursor-active,
+body.bn-cursor-active a,
+body.bn-cursor-active button,
+body.bn-cursor-active .btn,
+body.bn-cursor-active .bn-nav-link {
+  cursor: none;
+}
+
+body.bn-cursor-active input,
+body.bn-cursor-active textarea,
+body.bn-cursor-active select {
+  cursor: auto;
+}
+
+.bn-cursor-dot,
+.bn-cursor-trail {
+  position: fixed;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+}
+
+.bn-cursor-dot {
+  background-color: var(--bn-gold);
+}
+
+.bn-cursor-trail {
+  border: 1.5px solid var(--bn-gold);
+  opacity: 0.6;
+}
+
 /* ---------- Badges (status) ---------- */
 .badge.bn-status-pendente     { background-color: #4a4a5a; }
 .badge.bn-status-em_preparo   { background-color: var(--bn-blue); color: #001b26; }
@@ -135,6 +203,8 @@ a {
 
 /* ---------- Login page ---------- */
 .bn-login-wrapper {
+  position: relative;
+  overflow: hidden;
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -142,7 +212,17 @@ a {
   background: radial-gradient(circle at top, #14141f 0%, var(--bn-black) 70%);
 }
 
+.bn-particles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .bn-login-card {
+  position: relative;
+  z-index: 1;
   background-color: var(--bn-black-card);
   border: 1px solid var(--bn-border);
   border-radius: 16px;
@@ -158,6 +238,7 @@ a {
   background-color: var(--bn-black-soft);
   border: 1px solid var(--bn-border);
   color: var(--bn-text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-control:focus,
@@ -165,7 +246,7 @@ a {
   background-color: var(--bn-black-soft);
   color: var(--bn-text);
   border-color: var(--bn-gold);
-  box-shadow: 0 0 0 0.2rem rgba(245, 197, 24, 0.15);
+  box-shadow: 0 0 0 0.2rem rgba(245, 197, 24, 0.18), 0 0 16px rgba(245, 197, 24, 0.25);
 }
 
 .btn-bn-gold {

@@ -1,4 +1,13 @@
-import { ANIMATION_DURATION, ANIMATION_EASE, CARD_STAGGER, ROW_STAGGER, PAGE_TRANSITION } from './animation.config.js';
+import {
+    ANIMATION_DURATION,
+    ANIMATION_EASE,
+    CARD_STAGGER,
+    ROW_STAGGER,
+    BUTTON_HOVER,
+    RIPPLE,
+    PAGE_TRANSITION,
+} from './animation.config.js';
+import { playTone } from './sound.js';
 
 /**
  * GSAP-driven motion helpers shared across the whole UI layer. Each
@@ -110,5 +119,93 @@ export function bindNavbarScrollElevation(navbar: HTMLElement): void {
         start: 'top -1',
         onEnter: () => navbar.classList.add('bn-navbar--scrolled'),
         onLeaveBack: () => navbar.classList.remove('bn-navbar--scrolled'),
+    });
+}
+
+/**
+ * Delegated hover physics for every .btn on the page, present or
+ * future (SPA content swaps constantly replace buttons). Box-shadow
+ * stays a plain CSS :hover transition — only the scale/lift transform
+ * needs GSAP's easing curves. mouseenter/mouseleave don't bubble, but
+ * a capture-phase listener on document still sees every one of them.
+ */
+export function bindButtonHoverPhysics(): void {
+    document.addEventListener(
+        'mouseenter',
+        (event) => {
+            const target = event.target;
+            if (!(target instanceof Element)) {
+                return;
+            }
+            const button = target.closest<HTMLElement>('.btn');
+            if (!button) {
+                return;
+            }
+            button.style.willChange = 'transform';
+            gsap.to(button, {
+                scale: BUTTON_HOVER.scale,
+                y: BUTTON_HOVER.y,
+                duration: BUTTON_HOVER.duration,
+                ease: BUTTON_HOVER.ease,
+            });
+        },
+        true
+    );
+
+    document.addEventListener(
+        'mouseleave',
+        (event) => {
+            const target = event.target;
+            if (!(target instanceof Element)) {
+                return;
+            }
+            const button = target.closest<HTMLElement>('.btn');
+            if (!button) {
+                return;
+            }
+            gsap.to(button, {
+                scale: 1,
+                y: 0,
+                duration: BUTTON_HOVER.duration,
+                ease: BUTTON_HOVER.ease,
+                onComplete: () => {
+                    button.style.willChange = 'auto';
+                },
+            });
+        },
+        true
+    );
+}
+
+/**
+ * Delegated click-position ripple on every .btn, plus the (opt-in,
+ * default-off) synthesized click tone. The ripple element removes
+ * itself once its CSS animation finishes.
+ */
+export function bindRippleEffect(): void {
+    document.addEventListener('click', (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) {
+            return;
+        }
+        const button = target.closest<HTMLElement>('.btn');
+        if (!button) {
+            return;
+        }
+
+        const rect = button.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const ripple = document.createElement('span');
+        ripple.className = 'bn-ripple';
+        ripple.style.width = `${size}px`;
+        ripple.style.height = `${size}px`;
+        ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
+        ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+        ripple.style.animationDuration = `${RIPPLE.durationMs}ms`;
+
+        button.appendChild(ripple);
+        ripple.addEventListener('animationend', () => ripple.remove());
+
+        playTone('click');
     });
 }

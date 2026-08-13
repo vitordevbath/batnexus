@@ -1,5 +1,6 @@
 import { initRouter } from './router.js';
-import { bindNavbarScrollElevation } from './motion.js';
+import { bindNavbarScrollElevation, bindButtonHoverPhysics, bindRippleEffect } from './motion.js';
+import { initCursor } from './cursor.js';
 
 function registerGsapPlugins(): void {
     gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
@@ -15,6 +16,9 @@ function bootstrapNavbarElevation(): void {
 function init(): void {
     registerGsapPlugins();
     bootstrapNavbarElevation();
+    bindButtonHoverPhysics();
+    bindRippleEffect();
+    initCursor();
     initRouter();
 }
 
