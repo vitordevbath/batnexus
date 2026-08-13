@@ -65,6 +65,6 @@ if ($driverId !== null && $driverId !== false) {
     <?php endif; ?>
   </div>
 
-  <script src="/assets/js/gps-sender.js"></script>
+  <script type="module" src="/assets/js/gps-sender.js"></script>
 </body>
 </html>

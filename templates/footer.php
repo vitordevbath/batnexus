@@ -21,7 +21,7 @@ $bnPageScripts = [
 ];
 $bnScript = $bnPageScripts[$activePage] ?? null;
 if ($bnScript !== null): ?>
-<script src="/assets/js/<?= htmlspecialchars($bnScript) ?>"></script>
+<script type="module" src="/assets/js/<?= htmlspecialchars($bnScript) ?>"></script>
 <?php endif; ?>
 
 </body>
