@@ -76,7 +76,8 @@ export type SecurityEventType =
     | 'crud_create'
     | 'crud_update'
     | 'crud_delete'
-    | 'access_denied';
+    | 'access_denied'
+    | 'honeypot_probe';
 
 export interface SecurityLog {
     id: number;

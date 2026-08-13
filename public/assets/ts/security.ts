@@ -13,6 +13,7 @@ const EVENT_LABELS: Record<string, string> = {
     crud_update: 'Atualização de registro',
     crud_delete: 'Remoção de registro',
     access_denied: 'Acesso negado',
+    honeypot_probe: 'Rota honeypot acessada',
 };
 
 const EVENT_BADGE_CLASS: Record<string, string> = {
@@ -23,6 +24,7 @@ const EVENT_BADGE_CLASS: Record<string, string> = {
     crud_update: 'text-bg-warning',
     crud_delete: 'text-bg-danger',
     access_denied: 'text-bg-dark',
+    honeypot_probe: 'text-bg-dark',
 };
 
 async function fetchSecurityLogs(): Promise<SecurityLogsData | null> {

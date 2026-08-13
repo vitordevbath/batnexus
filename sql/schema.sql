@@ -160,7 +160,8 @@ CREATE TABLE security_logs (
                   'crud_create',
                   'crud_update',
                   'crud_delete',
-                  'access_denied'
+                  'access_denied',
+                  'honeypot_probe'
                 ) NOT NULL,
   user_id       INT UNSIGNED DEFAULT NULL,
   username_tentativa VARCHAR(50) DEFAULT NULL COMMENT 'username usado na tentativa (login_failed)',

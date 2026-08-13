@@ -1,0 +1,11 @@
+# Honeypot routes — no legitimate BatNexus link ever points here.
+# Anything hitting these paths (bots scanning for common admin/config
+# endpoints) gets redirected to trap.php, which logs the IP as a
+# honeypot_probe security event and shows the animation.
+RewriteEngine On
+
+RewriteRule ^wp-admin(/.*)?$ trap.php [L]
+RewriteRule ^admin-panel(/.*)?$ trap.php [L]
+RewriteRule ^\.env$ trap.php [L]
+RewriteRule ^phpmyadmin(/.*)?$ trap.php [L]
+RewriteRule ^administrator(/.*)?$ trap.php [L]
