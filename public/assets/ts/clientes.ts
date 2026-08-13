@@ -207,9 +207,7 @@ function bindEvents(): void {
     }
 }
 
-async function initClientes(): Promise<void> {
+export async function init(): Promise<void> {
     bindEvents();
     await loadAndRenderClientes();
 }
-
-void initClientes();

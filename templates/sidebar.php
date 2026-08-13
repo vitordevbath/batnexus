@@ -20,7 +20,7 @@ $renderBnNav = function () use ($bnNavItems, $activePage): void {
         $isActive = ($activePage === $pageKey) ? 'active' : '';
         $href = $pageKey === 'overview' ? '/dashboard.php' : "/dashboard.php?page={$pageKey}";
         echo '<li class="nav-item">';
-        echo "<a class=\"nav-link {$isActive}\" href=\"" . htmlspecialchars($href) . "\">";
+        echo "<a class=\"nav-link bn-nav-link {$isActive}\" href=\"" . htmlspecialchars($href) . "\" data-page=\"" . htmlspecialchars($pageKey) . "\">";
         echo "<i class=\"bi {$icon}\"></i>" . htmlspecialchars($label);
         echo '</a></li>';
     }

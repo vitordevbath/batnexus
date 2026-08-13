@@ -109,3 +109,14 @@ export interface TrackingData {
     route_points: TrackingRoutePoint[];
     pedido_id: number;
 }
+
+/**
+ * Payload returned by dashboard.php's SPA branch (?spa=1): the
+ * server-rendered HTML fragment for a module plus its page title,
+ * wrapped in the same ApiResponse<T> envelope as every other endpoint.
+ */
+export interface SpaPagePayload {
+    page: string;
+    title: string;
+    html: string;
+}

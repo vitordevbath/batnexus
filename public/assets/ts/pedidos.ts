@@ -264,11 +264,9 @@ function bindEvents(): void {
     }
 }
 
-async function initPedidos(): Promise<void> {
+export async function init(): Promise<void> {
     bindEvents();
     await fetchClientesEntregadores();
     populateSelects();
     await loadAndRenderPedidos();
 }
-
-void initPedidos();

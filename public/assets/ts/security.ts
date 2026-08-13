@@ -123,7 +123,7 @@ function renderHourlyChart(hourly: Array<{ hour_bucket: string; total: number }>
         .join('');
 }
 
-async function initSecurity(): Promise<void> {
+export async function init(): Promise<void> {
     const data = await fetchSecurityLogs();
     if (data === null) {
         return;
@@ -134,5 +134,3 @@ async function initSecurity(): Promise<void> {
     renderIpFrequency(data.ip_frequency);
     renderHourlyChart(data.hourly);
 }
-
-void initSecurity();

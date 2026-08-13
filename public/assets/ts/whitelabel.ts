@@ -91,9 +91,7 @@ function bindEvents(): void {
     }
 }
 
-function initWhitelabel(): void {
+export function init(): void {
     bindEvents();
     applyPreview();
 }
-
-initWhitelabel();

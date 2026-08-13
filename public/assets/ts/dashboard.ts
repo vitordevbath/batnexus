@@ -135,7 +135,7 @@ function renderRankingClientes(ranking: Array<{ nome: string; total: number }>):
         .join('');
 }
 
-async function initOverview(): Promise<void> {
+export async function init(): Promise<void> {
     const { pedidos, entregadores } = await fetchOverviewData();
     const metrics = computeOverviewMetrics(pedidos, entregadores);
 
@@ -143,5 +143,3 @@ async function initOverview(): Promise<void> {
     renderStatusBreakdown(metrics.statusBreakdown);
     renderRankingClientes(metrics.rankingClientes);
 }
-
-void initOverview();

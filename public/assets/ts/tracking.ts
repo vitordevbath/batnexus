@@ -3,12 +3,14 @@ import { byId, escapeHtml, showToast } from './dom.js';
 import type { Entregador, TrackingData } from './types.js';
 
 const POLL_INTERVAL_MS = 3000;
+const SELECT_DEBOUNCE_MS = 250;
 const DEFAULT_CENTER: L.LatLngTuple = [-23.5505, -46.6333]; // São Paulo, SP
 
 let map: L.LeafletMap | null = null;
 let routeLine: L.Polyline | null = null;
 let currentMarker: L.Marker | null = null;
 let pollTimer: number | undefined;
+let selectDebounceTimer: number | undefined;
 
 function ensureMapInitialized(): L.LeafletMap | null {
     const mapEl = document.getElementById('bn-tracking-map');
@@ -157,21 +159,39 @@ function bindEvents(): void {
     const select = byId<HTMLSelectElement>('tracking-entregador-select');
     if (select) {
         select.addEventListener('change', () => {
-            if (select.value === '') {
-                stopPolling();
-                renderTrackingStats(null);
-                return;
-            }
-            ensureMapInitialized();
-            startPolling(select.value);
+            // Debounces the polling trigger itself (e.g. rapid arrow-key
+            // cycling through options) — the GSAP layer is untouched here.
+            window.clearTimeout(selectDebounceTimer);
+            selectDebounceTimer = window.setTimeout(() => {
+                if (select.value === '') {
+                    stopPolling();
+                    renderTrackingStats(null);
+                    return;
+                }
+                ensureMapInitialized();
+                startPolling(select.value);
+            }, SELECT_DEBOUNCE_MS);
         });
     }
 }
 
-async function initTracking(): Promise<void> {
+export async function init(): Promise<void> {
     bindEvents();
     const entregadores = await fetchEntregadoresEmRota();
     populateEntregadorSelect(entregadores);
 }
 
-void initTracking();
+export function cleanup(): void {
+    window.clearTimeout(selectDebounceTimer);
+    stopPolling();
+
+    // #bn-tracking-map is about to be removed from the DOM by the SPA
+    // content swap. Without tearing the Leaflet instance down, a later
+    // visit to this page would reuse a map bound to a detached node.
+    if (map !== null) {
+        map.remove();
+        map = null;
+    }
+    routeLine = null;
+    currentMarker = null;
+}

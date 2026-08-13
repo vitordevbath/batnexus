@@ -203,9 +203,7 @@ function bindEvents(): void {
     }
 }
 
-async function initEntregadores(): Promise<void> {
+export async function init(): Promise<void> {
     bindEvents();
     await loadAndRenderEntregadores();
 }
-
-void initEntregadores();

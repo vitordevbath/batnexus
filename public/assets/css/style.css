@@ -16,11 +16,20 @@
   --bn-danger: #ff4d6d;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background-color: var(--bn-black);
   color: var(--bn-text);
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   min-height: 100vh;
+}
+
+/* ---------- SPA main content ---------- */
+#bn-main-content {
+  min-height: 40vh;
 }
 
 a {
@@ -31,6 +40,13 @@ a {
 .bn-navbar {
   background-color: var(--bn-black-soft);
   border-bottom: 1px solid var(--bn-border);
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.bn-navbar--scrolled {
+  background-color: rgba(19, 19, 32, 0.92);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
 }
 
 .bn-brand {
