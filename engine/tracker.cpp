@@ -4,9 +4,10 @@
 // delivery destination, computes distance/speed/ETA using the Haversine
 // formula, and writes a JSON result to stdout.
 //
-// Input is accepted either as argv[1] (as PHP calls it via
-// `shell_exec('./tracker ' . escapeshellarg($json))`) or piped through
-// stdin (as shown in the manual testing example: `echo '{...}' | ./tracker`).
+// Input is accepted either as argv[1] or piped through stdin (as PHP
+// calls it via proc_open(), and as shown in the manual testing example:
+// `echo '{...}' | ./tracker`). stdin avoids Windows shell-escaping issues
+// with embedded quotes in the JSON payload.
 //
 // Build: g++ -O2 -o engine/tracker engine/tracker.cpp -lm
 //

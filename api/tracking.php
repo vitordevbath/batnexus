@@ -70,7 +70,26 @@ if ($binary === false) {
     exit;
 }
 
-$output = shell_exec(escapeshellarg($binary) . ' ' . escapeshellarg((string) $payload));
+$descriptorSpec = [
+    0 => ['pipe', 'r'],
+    1 => ['pipe', 'w'],
+    2 => ['pipe', 'w'],
+];
+
+$process = proc_open(escapeshellarg($binary), $descriptorSpec, $pipes);
+
+$output = false;
+if (is_resource($process)) {
+    fwrite($pipes[0], $payload);
+    fclose($pipes[0]);
+
+    $output = stream_get_contents($pipes[1]);
+    fclose($pipes[1]);
+    fclose($pipes[2]);
+
+    proc_close($process);
+}
+
 $result = json_decode((string) $output, true);
 
 if (!is_array($result)) {
