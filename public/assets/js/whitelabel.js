@@ -82,8 +82,7 @@ function bindEvents() {
         resetButton.addEventListener('click', resetPreview);
     }
 }
-function initWhitelabel() {
+export function init() {
     bindEvents();
     applyPreview();
 }
-initWhitelabel();

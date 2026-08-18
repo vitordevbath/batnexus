@@ -1,9 +1,19 @@
+import { TOAST_SPRING } from './animation.config.js';
+import { playTone } from './sound.js';
 /**
  * Small DOM helpers shared across pages. No `!` non-null assertions
  * anywhere — every caller must handle the null case explicitly.
  */
 export function byId(id) {
     return document.getElementById(id);
+}
+/**
+ * Reads a CSS custom property from :root at runtime, so animation/
+ * canvas/chart colors have a single source of truth (style.css)
+ * instead of duplicating hex values into TypeScript.
+ */
+export function getCssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
 export function formatCurrencyBRL(value) {
     return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -50,5 +60,7 @@ export function showToast(message, variant = 'success') {
     flexWrapper.appendChild(closeBtn);
     toastEl.appendChild(flexWrapper);
     container.appendChild(toastEl);
+    gsap.fromTo(toastEl, { x: TOAST_SPRING.xStart, opacity: 0 }, { x: 0, opacity: 1, duration: TOAST_SPRING.duration, ease: TOAST_SPRING.ease });
+    playTone(variant === 'success' ? 'success' : 'error');
     window.setTimeout(() => toastEl.remove(), 4000);
 }

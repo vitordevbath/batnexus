@@ -1,9 +1,17 @@
 import { apiDelete, apiGet, apiPost, apiPut } from './api.js';
 import { byId, escapeHtml, showToast } from './dom.js';
+import { renderSkeletonRows } from './skeleton.js';
+const ENTREGADORES_TABLE_COLUMNS = 6;
 const STATUS_LABELS = {
     disponivel: 'Disponível',
     em_entrega: 'Em Entrega',
     offline: 'Offline',
+};
+// Only "live" states pulse — offline is intentionally static.
+const STATUS_DOT_CLASS = {
+    disponivel: 'bn-status-dot bn-status-dot--pulse-green',
+    em_entrega: 'bn-status-dot bn-status-dot--pulse-blue',
+    offline: 'bn-status-dot bn-status-dot--static',
 };
 let lastLoadedEntregadores = [];
 async function fetchEntregadores(status) {
@@ -30,7 +38,7 @@ function renderEntregadoresTable(entregadores) {
                     <td>${escapeHtml(e.nome)}</td>
                     <td>${e.veiculo !== null ? escapeHtml(e.veiculo) : '<span class="text-bn-muted">—</span>'}</td>
                     <td>${e.telefone !== null ? escapeHtml(e.telefone) : '<span class="text-bn-muted">—</span>'}</td>
-                    <td><span class="badge bg-secondary">${STATUS_LABELS[e.status]}</span></td>
+                    <td><span class="${STATUS_DOT_CLASS[e.status]}"></span><span class="badge bg-secondary">${STATUS_LABELS[e.status]}</span></td>
                     <td class="text-end">
                         <button type="button" class="btn btn-sm btn-outline-light btn-edit-entregador" data-id="${e.id}">
                             <i class="bi bi-pencil"></i>
@@ -45,6 +53,10 @@ function renderEntregadoresTable(entregadores) {
 async function loadAndRenderEntregadores() {
     const filterSelect = byId('filtro-status-entregador');
     const status = filterSelect ? filterSelect.value : '';
+    const tbody = byId('entregadores-table-body');
+    if (tbody) {
+        renderSkeletonRows(tbody, ENTREGADORES_TABLE_COLUMNS);
+    }
     const entregadores = await fetchEntregadores(status);
     renderEntregadoresTable(entregadores);
     lastLoadedEntregadores = entregadores;
@@ -181,8 +193,7 @@ function bindEvents() {
         });
     }
 }
-async function initEntregadores() {
+export async function init() {
     bindEvents();
     await loadAndRenderEntregadores();
 }
-void initEntregadores();

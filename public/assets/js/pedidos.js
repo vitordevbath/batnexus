@@ -1,5 +1,7 @@
 import { apiDelete, apiGet, apiPost, apiPut } from './api.js';
 import { byId, escapeHtml, formatCurrencyBRL, formatDateTimeBR, showToast } from './dom.js';
+import { renderSkeletonRows } from './skeleton.js';
+const PEDIDOS_TABLE_COLUMNS = 7;
 const STATUS_LABELS = {
     pendente: 'Pendente',
     em_preparo: 'Em Preparo',
@@ -76,6 +78,10 @@ function renderPedidosTable(pedidos) {
 async function loadAndRenderPedidos() {
     const filterSelect = byId('filtro-status-pedido');
     const status = filterSelect ? filterSelect.value : '';
+    const tbody = byId('pedidos-table-body');
+    if (tbody) {
+        renderSkeletonRows(tbody, PEDIDOS_TABLE_COLUMNS);
+    }
     const pedidos = await fetchPedidos(status);
     renderPedidosTable(pedidos);
 }
@@ -221,10 +227,9 @@ function bindEvents() {
         });
     }
 }
-async function initPedidos() {
+export async function init() {
     bindEvents();
     await fetchClientesEntregadores();
     populateSelects();
     await loadAndRenderPedidos();
 }
-void initPedidos();

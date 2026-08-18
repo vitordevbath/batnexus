@@ -1,5 +1,7 @@
 import { apiGet } from './api.js';
-import { byId, escapeHtml, formatDateTimeBR, showToast } from './dom.js';
+import { byId, escapeHtml, formatDateTimeBR, getCssVar, showToast } from './dom.js';
+import { renderSkeletonList, renderSkeletonRows } from './skeleton.js';
+const SECURITY_LOGS_COLUMNS = 5;
 const EVENT_LABELS = {
     login_success: 'Login bem-sucedido',
     login_failed: 'Falha de login',
@@ -8,6 +10,7 @@ const EVENT_LABELS = {
     crud_update: 'Atualização de registro',
     crud_delete: 'Remoção de registro',
     access_denied: 'Acesso negado',
+    honeypot_probe: 'Rota honeypot acessada',
 };
 const EVENT_BADGE_CLASS = {
     login_success: 'text-bg-success',
@@ -17,6 +20,7 @@ const EVENT_BADGE_CLASS = {
     crud_update: 'text-bg-warning',
     crud_delete: 'text-bg-danger',
     access_denied: 'text-bg-dark',
+    honeypot_probe: 'text-bg-dark',
 };
 async function fetchSecurityLogs() {
     const res = await apiGet('/api/security-logs.php?limit=50');
@@ -83,28 +87,64 @@ function renderIpFrequency(ipFrequency) {
         .join('');
 }
 function renderHourlyChart(hourly) {
-    const container = byId('security-hourly-chart');
-    if (!container) {
+    const canvas = byId('security-hourly-chart');
+    const emptyState = byId('security-hourly-empty');
+    if (!canvas) {
         return;
     }
     if (hourly.length === 0) {
-        container.innerHTML = '<span class="text-bn-muted small">Nenhum dado registrado.</span>';
+        canvas.classList.add('d-none');
+        if (emptyState) {
+            emptyState.classList.remove('d-none');
+        }
         return;
     }
-    const maxTotal = hourly.reduce((max, item) => Math.max(max, item.total), 0);
-    container.innerHTML = hourly
-        .map((item) => {
-        const heightPercent = maxTotal > 0 ? Math.max(4, Math.round((item.total / maxTotal) * 100)) : 4;
-        const hourLabel = item.hour_bucket.slice(-5);
-        return `
-                <div class="d-flex flex-column align-items-center justify-content-end" style="height: 100%; width: 24px;" title="${escapeHtml(item.hour_bucket)}: ${item.total} eventos">
-                    <div style="width: 100%; height: ${heightPercent}%; background-color: #f5c518; border-radius: 3px 3px 0 0;"></div>
-                    <span class="text-bn-muted" style="font-size: 0.6rem;">${escapeHtml(hourLabel)}</span>
-                </div>`;
-    })
-        .join('');
+    canvas.classList.remove('d-none');
+    if (emptyState) {
+        emptyState.classList.add('d-none');
+    }
+    new Chart(canvas, {
+        type: 'bar',
+        data: {
+            labels: hourly.map((item) => item.hour_bucket.slice(-5)),
+            datasets: [
+                {
+                    label: 'Eventos',
+                    data: hourly.map((item) => item.total),
+                    backgroundColor: getCssVar('--bn-gold'),
+                    borderRadius: 4,
+                },
+            ],
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+            },
+            scales: {
+                x: {
+                    ticks: { color: getCssVar('--bn-text-muted') },
+                    grid: { display: false },
+                },
+                y: {
+                    beginAtZero: true,
+                    ticks: { color: getCssVar('--bn-text-muted') },
+                    grid: { color: getCssVar('--bn-border') },
+                },
+            },
+        },
+    });
 }
-async function initSecurity() {
+export async function init() {
+    const logsTbody = byId('security-logs-table-body');
+    if (logsTbody) {
+        renderSkeletonRows(logsTbody, SECURITY_LOGS_COLUMNS);
+    }
+    const ipList = byId('security-ip-list');
+    if (ipList) {
+        renderSkeletonList(ipList);
+    }
     const data = await fetchSecurityLogs();
     if (data === null) {
         return;
@@ -114,4 +154,3 @@ async function initSecurity() {
     renderIpFrequency(data.ip_frequency);
     renderHourlyChart(data.hourly);
 }
-void initSecurity();

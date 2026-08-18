@@ -1,5 +1,6 @@
 import { apiGet } from './api.js';
-import { byId, escapeHtml, formatCurrencyBRL, showToast } from './dom.js';
+import { byId, escapeHtml, formatCurrencyBRL, getCssVar, showToast } from './dom.js';
+import { animateCounter } from './counter.js';
 const STATUS_LABELS = {
     pendente: 'Pendente',
     em_preparo: 'Em Preparo',
@@ -49,38 +50,75 @@ function computeOverviewMetrics(pedidos, entregadores) {
 function renderKpis(metrics) {
     const kpiFaturamento = byId('kpi-faturamento');
     if (kpiFaturamento) {
-        kpiFaturamento.textContent = formatCurrencyBRL(metrics.faturamentoTotal);
+        animateCounter(kpiFaturamento, metrics.faturamentoTotal, formatCurrencyBRL);
     }
     const kpiTicket = byId('kpi-ticket-medio');
     if (kpiTicket) {
-        kpiTicket.textContent = formatCurrencyBRL(metrics.ticketMedio);
+        animateCounter(kpiTicket, metrics.ticketMedio, formatCurrencyBRL);
     }
     const kpiTotalPedidos = byId('kpi-total-pedidos');
     if (kpiTotalPedidos) {
-        kpiTotalPedidos.textContent = String(metrics.totalPedidos);
+        animateCounter(kpiTotalPedidos, metrics.totalPedidos, (value) => String(Math.round(value)));
     }
     const kpiEntregadores = byId('kpi-entregadores-ativos');
     if (kpiEntregadores) {
-        kpiEntregadores.textContent = String(metrics.entregadoresAtivos);
+        animateCounter(kpiEntregadores, metrics.entregadoresAtivos, (value) => String(Math.round(value)));
     }
 }
-function renderStatusBreakdown(statusBreakdown) {
-    const list = byId('status-breakdown-list');
-    if (!list) {
+const STATUS_CHART_COLORS = {
+    pendente: '#4a4a5a',
+    em_preparo: '--bn-blue',
+    em_transito: '--bn-gold',
+    entregue: '--bn-green',
+    cancelado: '--bn-danger',
+};
+function resolveStatusColor(status) {
+    const value = STATUS_CHART_COLORS[status];
+    return value.startsWith('--') ? getCssVar(value) : value;
+}
+function renderStatusBreakdownChart(statusBreakdown) {
+    const canvas = byId('status-breakdown-chart');
+    const emptyState = byId('status-breakdown-empty');
+    if (!canvas) {
         return;
     }
     const entries = Object.entries(statusBreakdown);
     if (entries.length === 0) {
-        list.innerHTML = '<li class="list-group-item bg-transparent text-bn-muted">Nenhum dado registrado.</li>';
+        canvas.classList.add('d-none');
+        if (emptyState) {
+            emptyState.classList.remove('d-none');
+        }
         return;
     }
-    list.innerHTML = entries
-        .map(([status, total]) => `
-                <li class="list-group-item bg-transparent d-flex justify-content-between align-items-center">
-                    <span class="badge bn-status-${status}">${STATUS_LABELS[status]}</span>
-                    <strong>${total}</strong>
-                </li>`)
-        .join('');
+    canvas.classList.remove('d-none');
+    if (emptyState) {
+        emptyState.classList.add('d-none');
+    }
+    new Chart(canvas, {
+        type: 'doughnut',
+        data: {
+            labels: entries.map(([status]) => STATUS_LABELS[status]),
+            datasets: [
+                {
+                    data: entries.map(([, total]) => total),
+                    backgroundColor: entries.map(([status]) => resolveStatusColor(status)),
+                    borderWidth: 0,
+                    hoverOffset: 8,
+                },
+            ],
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '65%',
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { color: getCssVar('--bn-text-muted') },
+                },
+            },
+        },
+    });
 }
 function renderRankingClientes(ranking) {
     const list = byId('ranking-clientes-list');
@@ -99,11 +137,10 @@ function renderRankingClientes(ranking) {
                 </li>`)
         .join('');
 }
-async function initOverview() {
+export async function init() {
     const { pedidos, entregadores } = await fetchOverviewData();
     const metrics = computeOverviewMetrics(pedidos, entregadores);
     renderKpis(metrics);
-    renderStatusBreakdown(metrics.statusBreakdown);
+    renderStatusBreakdownChart(metrics.statusBreakdown);
     renderRankingClientes(metrics.rankingClientes);
 }
-void initOverview();
