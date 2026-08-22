@@ -56,6 +56,22 @@ INSERT INTO pedidos (cliente_id, entregador_id, status, valor_total, endereco_en
 (6, NULL,'pendente',  2200.00,'Av. Marginal, 3100 - Osasco/SP',         -23.5310, -46.7940, '2026-08-13 09:30:00', NULL,                  NULL,                  NULL,                          1);
 
 -- ------------------------------------------------------------
+-- pedido demo — rota real Casa -> Faculdade (Campo Mourão/PR)
+-- ------------------------------------------------------------
+INSERT INTO pedidos (
+  cliente_id, entregador_id, status,
+  endereco_entrega, destino_lat, destino_lng,
+  origem_lat, origem_lng, valor_total, observacoes
+) VALUES (
+  1, 1, 'em_transito',
+  'Centro Universitário Integrado — Av. Irmãos Pereira, 670',
+  -24.0481654, -52.3807724,
+  -24.044977, -52.365266,
+  89.90,
+  'Rota demo: Casa → Faculdade — Campo Mourão'
+);
+
+-- ------------------------------------------------------------
 -- pedido_items
 -- ------------------------------------------------------------
 INSERT INTO pedido_items (pedido_id, produto, quantidade, valor_unitario) VALUES

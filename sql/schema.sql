@@ -86,6 +86,8 @@ CREATE TABLE pedidos (
   endereco_entrega VARCHAR(255) NOT NULL,
   destino_lat     DECIMAL(10,7) DEFAULT NULL,
   destino_lng     DECIMAL(10,7) DEFAULT NULL,
+  origem_lat      DECIMAL(10,7) DEFAULT NULL,
+  origem_lng      DECIMAL(10,7) DEFAULT NULL,
   data_pedido     DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
   data_saida      DATETIME      DEFAULT NULL,
   data_entrega    DATETIME      DEFAULT NULL,
