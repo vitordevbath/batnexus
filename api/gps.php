@@ -5,6 +5,7 @@
  * unique driver_id link generated from the admin panel.
  */
 header('Content-Type: application/json');
+header('ngrok-skip-browser-warning: true');
 require_once __DIR__ . '/../config/db.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

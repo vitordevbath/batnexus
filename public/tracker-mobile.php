@@ -6,6 +6,7 @@
  * Deliberately does NOT require_login() — the driver is not an admin
  * user and authenticates implicitly by having the unique link.
  */
+header('ngrok-skip-browser-warning: true');
 require_once __DIR__ . '/../config/db.php';
 
 $driverId = filter_input(INPUT_GET, 'driver_id', FILTER_VALIDATE_INT);
