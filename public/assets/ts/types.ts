@@ -109,6 +109,12 @@ export interface TrackingData {
     eta_minutes: number;
     route_points: TrackingRoutePoint[];
     pedido_id: number;
+    pedido_status: PedidoStatus;
+    endereco_entrega: string;
+    destino_lat: number;
+    destino_lng: number;
+    entregador_nome: string;
+    is_self: boolean;
 }
 
 /**

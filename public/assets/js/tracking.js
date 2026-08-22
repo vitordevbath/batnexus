@@ -6,6 +6,8 @@ const DEFAULT_CENTER = [-23.5505, -46.6333]; // São Paulo, SP
 let map = null;
 let routeLine = null;
 let currentMarker = null;
+let destinationMarker = null;
+let destinationLine = null;
 let pollTimer;
 let selectDebounceTimer;
 // A dark tile set (CartoDB, free, no API key) so the map blends with
@@ -16,6 +18,11 @@ const PULSE_MARKER_ICON = L.divIcon({
     className: 'bn-map-marker',
     iconSize: [14, 14],
     iconAnchor: [7, 7],
+});
+const DESTINATION_MARKER_ICON = L.divIcon({
+    className: 'bn-map-marker-destino',
+    iconSize: [20, 20],
+    iconAnchor: [10, 20],
 });
 function ensureMapInitialized() {
     const mapEl = document.getElementById('bn-tracking-map');
@@ -103,6 +110,12 @@ function renderTrackingStats(data) {
         progressBar.style.width = `${percent}%`;
     }
 }
+function buildDriverTooltip(data) {
+    const nome = escapeHtml(data.entregador_nome);
+    const status = escapeHtml(data.pedido_status);
+    const voceTag = data.is_self ? ' <strong>(Você)</strong>' : '';
+    return `<strong>${nome}</strong>${voceTag}<br>Pedido: ${status}`;
+}
 function renderMap(data) {
     const currentMap = ensureMapInitialized();
     if (currentMap === null || data.route_points.length === 0) {
@@ -119,13 +132,35 @@ function renderMap(data) {
     else {
         routeLine.setLatLngs(latLngs);
     }
+    const tooltipHtml = buildDriverTooltip(data);
     if (currentMarker === null) {
         currentMarker = L.marker(lastPoint, { icon: PULSE_MARKER_ICON })
             .addTo(currentMap)
-            .bindPopup('Posição atual do entregador');
+            .bindTooltip(tooltipHtml, { direction: 'top', offset: [0, -8] });
     }
     else {
         currentMarker.setLatLng(lastPoint);
+        currentMarker.setTooltipContent(tooltipHtml);
+    }
+    const destination = [data.destino_lat, data.destino_lng];
+    if (destinationMarker === null) {
+        destinationMarker = L.marker(destination, { icon: DESTINATION_MARKER_ICON })
+            .addTo(currentMap)
+            .bindPopup(escapeHtml(data.endereco_entrega));
+    }
+    else {
+        destinationMarker.setLatLng(destination);
+        destinationMarker.setPopupContent(escapeHtml(data.endereco_entrega));
+    }
+    if (destinationLine === null) {
+        destinationLine = L.polyline([lastPoint, destination], {
+            color: '#00b4ff',
+            weight: 3,
+            dashArray: '8, 8',
+        }).addTo(currentMap);
+    }
+    else {
+        destinationLine.setLatLngs([lastPoint, destination]);
     }
     currentMap.setView(lastPoint, 14);
 }
@@ -190,4 +225,6 @@ export function cleanup() {
     }
     routeLine = null;
     currentMarker = null;
+    destinationMarker = null;
+    destinationLine = null;
 }

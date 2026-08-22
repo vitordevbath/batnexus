@@ -25,6 +25,9 @@ declare namespace L {
         addTo(map: LeafletMap): Marker;
         setLatLng(latlng: LatLngTuple): Marker;
         bindPopup(content: string): Marker;
+        setPopupContent(content: string): Marker;
+        bindTooltip(content: string, options?: Record<string, unknown>): Marker;
+        setTooltipContent(content: string): Marker;
     }
 
     interface Polyline {

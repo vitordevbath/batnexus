@@ -93,9 +93,14 @@ a {
 
 /* #bn-sidebar-aside's width is driven by JS (GSAP) when collapsing —
    .bn-main-col picks up whatever space that frees, instead of
-   Bootstrap's fixed col-md-9/col-lg-10 percentage. */
+   Bootstrap's fixed col-md-9/col-lg-10 percentage. flex-basis must be
+   0% (not "auto"): with "auto", the browser falls back to the
+   col-md-9/col-lg-10 width (~75-83%) that Bootstrap still sets
+   alongside its own flex shorthand, so the hypothetical size used for
+   the row's flex-wrap check overflows and wraps this column onto a
+   new line below the sidebar instead of beside it. */
 .bn-main-col {
-  flex: 1 1 auto !important;
+  flex: 1 1 0% !important;
   max-width: 100% !important;
   min-width: 0;
 }
@@ -350,6 +355,16 @@ body.bn-cursor-active select {
   color: var(--bn-blue);
   border: 2px solid var(--bn-black);
   animation: bn-pulse-dot 1.6s ease-in-out infinite;
+}
+
+.bn-map-marker-destino {
+  width: 20px;
+  height: 20px;
+  border-radius: 50% 50% 50% 0;
+  background-color: var(--bn-gold);
+  border: 2px solid #1a1400;
+  box-shadow: 0 0 6px rgba(245, 197, 24, 0.6);
+  transform: rotate(-45deg);
 }
 
 /* ---------- Charts (Chart.js canvases) ---------- */

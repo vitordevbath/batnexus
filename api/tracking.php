@@ -27,10 +27,12 @@ $pointsStmt->execute([':driver_id' => $driverId]);
 $points = $pointsStmt->fetchAll();
 
 $pedidoStmt = $pdo->prepare(
-    "SELECT id, destino_lat, destino_lng
-     FROM pedidos
-     WHERE entregador_id = :driver_id AND status = 'em_transito' AND ativo = 1
-     ORDER BY data_pedido DESC
+    "SELECT p.id, p.status, p.destino_lat, p.destino_lng, p.endereco_entrega,
+            e.nome AS entregador_nome, e.user_id AS entregador_user_id
+     FROM pedidos p
+     INNER JOIN entregadores e ON e.id = p.entregador_id
+     WHERE p.entregador_id = :driver_id AND p.status = 'em_transito' AND p.ativo = 1
+     ORDER BY p.data_pedido DESC
      LIMIT 1"
 );
 $pedidoStmt->execute([':driver_id' => $driverId]);
@@ -98,8 +100,19 @@ if (!is_array($result)) {
     exit;
 }
 
+$currentUser = current_user();
+
 echo json_encode([
     'success' => true,
     'message' => 'OK',
-    'data'    => array_merge($result, ['pedido_id' => (int) $pedido['id']]),
+    'data'    => array_merge($result, [
+        'pedido_id'         => (int) $pedido['id'],
+        'pedido_status'     => $pedido['status'],
+        'endereco_entrega'  => $pedido['endereco_entrega'],
+        'destino_lat'       => (float) $pedido['destino_lat'],
+        'destino_lng'       => (float) $pedido['destino_lng'],
+        'entregador_nome'   => $pedido['entregador_nome'],
+        'is_self'           => $currentUser !== null && $pedido['entregador_user_id'] !== null
+            && (int) $pedido['entregador_user_id'] === (int) $currentUser['id'],
+    ]),
 ]);
