@@ -21,6 +21,7 @@ Thumbs.db
 
 # ngrok
 *.ngrok-authtoken
+ngrok-v3-stable-windows-amd64.zip
 
 # editores
 .vscode/
