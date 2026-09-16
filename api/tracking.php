@@ -1,9 +1,5 @@
 <?php
-/**
- * Feeds GPS points + destination into the C++ tracker engine
- * (engine/tracker) and returns distance/speed/ETA calculations
- * for the live map.
- */
+
 header('Content-Type: application/json');
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../config/auth.php';

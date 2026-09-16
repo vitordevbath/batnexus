@@ -1,13 +1,5 @@
 <?php
-/**
- * One-time helper: hashes the demo admin password with PASSWORD_BCRYPT
- * and writes it into the users table already populated by seeds.sql.
- *
- * Usage (run once, after importing schema.sql + seeds.sql):
- *   php sql/seed_admin.php
- *
- * Demo login after running: admin / admin123
- */
+
 
 require_once __DIR__ . '/../config/db.php';
 

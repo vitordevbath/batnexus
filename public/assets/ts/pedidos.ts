@@ -2,9 +2,7 @@ import { apiDelete, apiGet, apiPost, apiPut } from './api.js';
 import { byId, escapeHtml, formatCurrencyBRL, formatDateTimeBR, showToast } from './dom.js';
 import { renderSkeletonRows } from './skeleton.js';
 import type { Cliente, Entregador, Pedido, PedidoItemInput, PedidoStatus } from './types.js';
-
 const PEDIDOS_TABLE_COLUMNS = 7;
-
 const STATUS_LABELS: Record<PedidoStatus, string> = {
     pendente: 'Pendente',
     em_preparo: 'Em Preparo',
@@ -12,12 +10,9 @@ const STATUS_LABELS: Record<PedidoStatus, string> = {
     entregue: 'Entregue',
     cancelado: 'Cancelado',
 };
-
 const STATUS_OPTIONS = Object.keys(STATUS_LABELS) as PedidoStatus[];
-
 let cachedClientes: Cliente[] = [];
 let cachedEntregadores: Entregador[] = [];
-
 async function fetchClientesEntregadores(): Promise<void> {
     const [clientesRes, entregadoresRes] = await Promise.all([
         apiGet<Cliente[]>('/api/clientes.php'),
@@ -26,23 +21,20 @@ async function fetchClientesEntregadores(): Promise<void> {
     cachedClientes = clientesRes.data ?? [];
     cachedEntregadores = entregadoresRes.data ?? [];
 }
-
 function populateSelects(): void {
     const clienteSelect = byId<HTMLSelectElement>('pedido-cliente-id');
     if (clienteSelect) {
         clienteSelect.innerHTML =
             '<option value="">Selecione...</option>' +
-            cachedClientes.map((c) => `<option value="${c.id}">${escapeHtml(c.nome)}</option>`).join('');
+                cachedClientes.map((c) => `<option value="${c.id}">${escapeHtml(c.nome)}</option>`).join('');
     }
-
     const entregadorSelect = byId<HTMLSelectElement>('pedido-entregador-id');
     if (entregadorSelect) {
         entregadorSelect.innerHTML =
             '<option value="">Sem entregador definido</option>' +
-            cachedEntregadores.map((e) => `<option value="${e.id}">${escapeHtml(e.nome)}</option>`).join('');
+                cachedEntregadores.map((e) => `<option value="${e.id}">${escapeHtml(e.nome)}</option>`).join('');
     }
 }
-
 async function fetchPedidos(status: string): Promise<Pedido[]> {
     const query = status ? `?status=${encodeURIComponent(status)}&limit=100` : '?limit=100';
     const res = await apiGet<Pedido[]>(`/api/pedidos.php${query}`);
@@ -51,27 +43,20 @@ async function fetchPedidos(status: string): Promise<Pedido[]> {
     }
     return res.data ?? [];
 }
-
 function statusOptionsHtml(current: PedidoStatus): string {
-    return STATUS_OPTIONS.map(
-        (status) => `<option value="${status}" ${status === current ? 'selected' : ''}>${STATUS_LABELS[status]}</option>`
-    ).join('');
+    return STATUS_OPTIONS.map((status) => `<option value="${status}" ${status === current ? 'selected' : ''}>${STATUS_LABELS[status]}</option>`).join('');
 }
-
 function renderPedidosTable(pedidos: Pedido[]): void {
     const tbody = byId<HTMLTableSectionElement>('pedidos-table-body');
     if (!tbody) {
         return;
     }
-
     if (pedidos.length === 0) {
         tbody.innerHTML = '<tr><td colspan="7" class="text-center text-bn-muted py-4">Nenhum dado registrado.</td></tr>';
         return;
     }
-
     tbody.innerHTML = pedidos
-        .map(
-            (p) => `
+        .map((p) => `
                 <tr>
                     <td>#${p.pedido_id}</td>
                     <td>${escapeHtml(p.cliente_nome)}</td>
@@ -88,24 +73,19 @@ function renderPedidosTable(pedidos: Pedido[]): void {
                             <i class="bi bi-trash"></i>
                         </button>
                     </td>
-                </tr>`
-        )
+                </tr>`)
         .join('');
 }
-
 async function loadAndRenderPedidos(): Promise<void> {
     const filterSelect = byId<HTMLSelectElement>('filtro-status-pedido');
     const status = filterSelect ? filterSelect.value : '';
-
     const tbody = byId<HTMLTableSectionElement>('pedidos-table-body');
     if (tbody) {
         renderSkeletonRows(tbody, PEDIDOS_TABLE_COLUMNS);
     }
-
     const pedidos = await fetchPedidos(status);
     renderPedidosTable(pedidos);
 }
-
 function addItemRow(): void {
     const template = document.getElementById('template-pedido-item-row');
     const container = byId<HTMLDivElement>('pedido-items-container');
@@ -114,31 +94,25 @@ function addItemRow(): void {
     }
     container.appendChild(template.content.cloneNode(true));
 }
-
 function collectItems(): PedidoItemInput[] {
     const rows = document.querySelectorAll<HTMLDivElement>('.pedido-item-row');
     const items: PedidoItemInput[] = [];
-
     rows.forEach((row) => {
         const produtoInput = row.querySelector<HTMLInputElement>('.item-produto');
         const quantidadeInput = row.querySelector<HTMLInputElement>('.item-quantidade');
         const valorInput = row.querySelector<HTMLInputElement>('.item-valor');
-
         const produto = produtoInput ? produtoInput.value.trim() : '';
         if (produto === '') {
             return;
         }
-
         items.push({
             produto,
             quantidade: quantidadeInput ? Math.max(1, Number(quantidadeInput.value) || 1) : 1,
             valor_unitario: valorInput ? Math.max(0, Number(valorInput.value) || 0) : 0,
         });
     });
-
     return items;
 }
-
 function resetPedidoForm(): void {
     const form = byId<HTMLFormElement>('form-pedido');
     if (form) {
@@ -149,21 +123,17 @@ function resetPedidoForm(): void {
         container.innerHTML = '';
     }
 }
-
 async function handlePedidoFormSubmit(event: SubmitEvent): Promise<void> {
     event.preventDefault();
-
     const clienteSelect = byId<HTMLSelectElement>('pedido-cliente-id');
     const entregadorSelect = byId<HTMLSelectElement>('pedido-entregador-id');
     const enderecoInput = byId<HTMLInputElement>('pedido-endereco');
     const latInput = byId<HTMLInputElement>('pedido-lat');
     const lngInput = byId<HTMLInputElement>('pedido-lng');
     const observacoesInput = byId<HTMLTextAreaElement>('pedido-observacoes');
-
     if (!clienteSelect || !enderecoInput) {
         return;
     }
-
     const payload = {
         cliente_id: clienteSelect.value,
         entregador_id: entregadorSelect ? entregadorSelect.value : '',
@@ -173,10 +143,10 @@ async function handlePedidoFormSubmit(event: SubmitEvent): Promise<void> {
         observacoes: observacoesInput ? observacoesInput.value.trim() : '',
         items: collectItems(),
     };
-
-    const res = await apiPost<{ id: number }>('/api/pedidos.php', payload);
+    const res = await apiPost<{
+        id: number;
+    }>('/api/pedidos.php', payload);
     showToast(res.message, res.success ? 'success' : 'danger');
-
     if (res.success) {
         resetPedidoForm();
         const modalEl = document.getElementById('pedidoModal');
@@ -186,22 +156,18 @@ async function handlePedidoFormSubmit(event: SubmitEvent): Promise<void> {
         await loadAndRenderPedidos();
     }
 }
-
 async function handleStatusChange(event: Event): Promise<void> {
     const select = event.target;
     if (!(select instanceof HTMLSelectElement) || !select.classList.contains('bn-status-select')) {
         return;
     }
-
     const pedidoId = select.dataset.pedidoId;
     if (pedidoId === undefined) {
         return;
     }
-
     const res = await apiPut(`/api/pedidos.php`, { id: Number(pedidoId), status: select.value });
     showToast(res.message, res.success ? 'success' : 'danger');
 }
-
 async function handleDeleteClick(event: Event): Promise<void> {
     const target = event.target;
     if (!(target instanceof Element)) {
@@ -211,24 +177,20 @@ async function handleDeleteClick(event: Event): Promise<void> {
     if (!(button instanceof HTMLButtonElement)) {
         return;
     }
-
     const pedidoId = button.dataset.pedidoId;
     if (pedidoId === undefined) {
         return;
     }
-
     const confirmed = window.confirm('Remover este pedido?');
     if (!confirmed) {
         return;
     }
-
     const res = await apiDelete(`/api/pedidos.php?id=${pedidoId}`);
     showToast(res.message, res.success ? 'success' : 'danger');
     if (res.success) {
         await loadAndRenderPedidos();
     }
 }
-
 function bindEvents(): void {
     const filterSelect = byId<HTMLSelectElement>('filtro-status-pedido');
     if (filterSelect) {
@@ -236,12 +198,10 @@ function bindEvents(): void {
             void loadAndRenderPedidos();
         });
     }
-
     const addItemButton = byId<HTMLButtonElement>('btn-add-item');
     if (addItemButton) {
         addItemButton.addEventListener('click', addItemRow);
     }
-
     const itemsContainer = byId<HTMLDivElement>('pedido-items-container');
     if (itemsContainer) {
         itemsContainer.addEventListener('click', (event) => {
@@ -254,14 +214,12 @@ function bindEvents(): void {
             }
         });
     }
-
     const form = byId<HTMLFormElement>('form-pedido');
     if (form) {
         form.addEventListener('submit', (event) => {
             void handlePedidoFormSubmit(event);
         });
     }
-
     const tbody = byId<HTMLTableSectionElement>('pedidos-table-body');
     if (tbody) {
         tbody.addEventListener('change', (event) => {
@@ -272,7 +230,6 @@ function bindEvents(): void {
         });
     }
 }
-
 export async function init(): Promise<void> {
     bindEvents();
     await fetchClientesEntregadores();

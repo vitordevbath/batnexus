@@ -1,8 +1,4 @@
-/**
- * Shared fetch wrapper: one function, single responsibility, always
- * wrapped in try/catch so a network failure never throws into caller
- * code — it degrades to a typed {success:false} response instead.
- */
+
 async function apiRequest(url, method, body) {
     try {
         const init = {

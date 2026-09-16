@@ -1,17 +1,10 @@
 import { TOAST_SPRING } from './animation.config.js';
 import { playTone } from './sound.js';
-/**
- * Small DOM helpers shared across pages. No `!` non-null assertions
- * anywhere — every caller must handle the null case explicitly.
- */
+
 export function byId(id) {
     return document.getElementById(id);
 }
-/**
- * Reads a CSS custom property from :root at runtime, so animation/
- * canvas/chart colors have a single source of truth (style.css)
- * instead of duplicating hex values into TypeScript.
- */
+
 export function getCssVar(name) {
     return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
@@ -28,12 +21,7 @@ export function formatDateTimeBR(isoLike) {
     }
     return parsed.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 }
-/**
- * Escapes user-supplied text before it is interpolated into an
- * innerHTML template string (cliente/entregador names, addresses,
- * observações, etc. all come from the database and must never be
- * trusted as raw HTML).
- */
+
 export function escapeHtml(value) {
     const div = document.createElement('div');
     div.textContent = value;

@@ -1,8 +1,5 @@
 <?php
-/**
- * Expects $pageTitle (string) and $activePage (string) to be set by the
- * including page before this template is required.
- */
+
 $user = current_user();
 ?>
 <!DOCTYPE html>

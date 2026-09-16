@@ -1,11 +1,6 @@
 import { ANIMATION_DURATION, ANIMATION_EASE, CARD_STAGGER, ROW_STAGGER, BUTTON_HOVER, RIPPLE, PAGE_TRANSITION, } from './animation.config.js';
 import { playTone } from './sound.js';
-/**
- * GSAP-driven motion helpers shared across the whole UI layer. Each
- * transient animation sets `willChange` right before it starts and
- * clears it once it finishes, so the browser only pays the
- * compositing cost while something is actually moving.
- */
+
 export function pageTransitionOut(el) {
     return new Promise((resolve) => {
         el.style.willChange = 'clip-path, opacity';
@@ -85,11 +80,7 @@ export function scrollContentToTop() {
         ease: ANIMATION_EASE.standard,
     });
 }
-/**
- * Adds a subtle elevated/blurred state to the navbar once the page
- * has scrolled even slightly, using ScrollTrigger (loaded per the
- * requested GSAP + ScrollTrigger CDN stack).
- */
+
 export function bindNavbarScrollElevation(navbar) {
     ScrollTrigger.create({
         trigger: document.body,
@@ -98,13 +89,7 @@ export function bindNavbarScrollElevation(navbar) {
         onLeaveBack: () => navbar.classList.remove('bn-navbar--scrolled'),
     });
 }
-/**
- * Delegated hover physics for every .btn on the page, present or
- * future (SPA content swaps constantly replace buttons). Box-shadow
- * stays a plain CSS :hover transition — only the scale/lift transform
- * needs GSAP's easing curves. mouseenter/mouseleave don't bubble, but
- * a capture-phase listener on document still sees every one of them.
- */
+
 export function bindButtonHoverPhysics() {
     document.addEventListener('mouseenter', (event) => {
         const target = event.target;
@@ -143,11 +128,7 @@ export function bindButtonHoverPhysics() {
         });
     }, true);
 }
-/**
- * Delegated click-position ripple on every .btn, plus the (opt-in,
- * default-off) synthesized click tone. The ripple element removes
- * itself once its CSS animation finishes.
- */
+
 export function bindRippleEffect() {
     document.addEventListener('click', (event) => {
         const target = event.target;

@@ -1,10 +1,5 @@
 <?php
-/**
- * Expects $activePage (string) to be set by the including page.
- * Nav items are defined once and rendered both in the static desktop
- * sidebar and in the mobile Offcanvas, so adding a module only
- * requires touching this array.
- */
+
 $bnNavItems = [
     'overview'     => ['bi-speedometer2',    'Visão Geral'],
     'pedidos'      => ['bi-box-seam',        'Pedidos'],

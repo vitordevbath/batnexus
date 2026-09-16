@@ -1,11 +1,5 @@
 <?php
-/**
- * Session-based auth middleware. Plain functions only (no OOP),
- * matching the rest of the BatNexus backend.
- *
- * Pages:  require_once '../config/auth.php'; require_login();
- * APIs:   require_once '../config/auth.php'; require_login_api();
- */
+
 
 function ensure_session_started(): void
 {
@@ -39,11 +33,7 @@ function client_ip(): string
     return $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
 }
 
-/**
- * Writes an event to security_logs. $detail is a short human-readable
- * description; user_id is pulled from the session automatically when
- * available.
- */
+
 function log_security_event(PDO $pdo, string $eventType, ?string $detail = null, ?string $usernameTentativa = null): void
 {
     ensure_session_started();
@@ -62,10 +52,7 @@ function log_security_event(PDO $pdo, string $eventType, ?string $detail = null,
     ]);
 }
 
-/**
- * Protects a full HTML page. Redirects unauthenticated users to the
- * login page and logs the denied access attempt.
- */
+
 function require_login(): void
 {
     if (!is_logged_in()) {
@@ -74,10 +61,7 @@ function require_login(): void
     }
 }
 
-/**
- * Protects a JSON API endpoint. Responds 401 + {success:false} instead
- * of redirecting, and logs the denied access attempt.
- */
+
 function require_login_api(): void
 {
     if (!is_logged_in()) {
@@ -92,10 +76,7 @@ function require_login_api(): void
     }
 }
 
-/**
- * Validates credentials against the users table, starts the session on
- * success, and always logs the attempt (success or failure).
- */
+
 function attempt_login(PDO $pdo, string $username, string $password): bool
 {
     ensure_session_started();

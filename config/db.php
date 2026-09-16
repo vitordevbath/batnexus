@@ -1,13 +1,5 @@
 <?php
-/**
- * PDO connection — single source of truth for DB access.
- * Every script that needs the database does: require_once __DIR__ . '/db.php';
- * and then uses the $pdo variable.
- *
- * Actual credentials live in config/local.php (gitignored,
- * machine-specific — never committed). See config/local.php.example
- * for the expected shape; copy it to config/local.php to get started.
- */
+
 
 $dbLocalConfigPath = __DIR__ . '/local.php';
 

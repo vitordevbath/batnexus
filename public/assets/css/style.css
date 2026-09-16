@@ -1,7 +1,4 @@
-/* ==========================================================
-   BatNexus — Dark Premium Theme
-   Base: #0a0a0f | Gold: #f5c518 | Neon Green: #00ff88 | Neon Blue: #00b4ff
-   ========================================================== */
+
 
 :root {
   --bn-black: #0a0a0f;
@@ -27,7 +24,7 @@ body {
   min-height: 100vh;
 }
 
-/* ---------- SPA main content ---------- */
+
 #bn-main-content {
   min-height: 40vh;
 }
@@ -36,7 +33,7 @@ a {
   color: var(--bn-blue);
 }
 
-/* ---------- Navbar ---------- */
+
 .bn-navbar {
   background-color: var(--bn-black-soft);
   border-bottom: 1px solid var(--bn-border);
@@ -59,7 +56,7 @@ a {
   color: var(--bn-green);
 }
 
-/* ---------- Sidebar ---------- */
+
 .bn-sidebar {
   background-color: var(--bn-black-soft);
   border-right: 1px solid var(--bn-border);
@@ -91,14 +88,7 @@ a {
   margin-right: 0.5rem;
 }
 
-/* #bn-sidebar-aside's width is driven by JS (GSAP) when collapsing —
-   .bn-main-col picks up whatever space that frees, instead of
-   Bootstrap's fixed col-md-9/col-lg-10 percentage. flex-basis must be
-   0% (not "auto"): with "auto", the browser falls back to the
-   col-md-9/col-lg-10 width (~75-83%) that Bootstrap still sets
-   alongside its own flex shorthand, so the hypothetical size used for
-   the row's flex-wrap check overflows and wraps this column onto a
-   new line below the sidebar instead of beside it. */
+
 .bn-main-col {
   flex: 1 1 0% !important;
   max-width: 100% !important;
@@ -144,12 +134,12 @@ a {
   margin-right: 0;
 }
 
-/* ---------- Content area ---------- */
+
 .content-area {
   padding: 1.75rem;
 }
 
-/* ---------- Cards ---------- */
+
 .bn-card {
   background-color: var(--bn-black-card);
   border: 1px solid var(--bn-border);
@@ -171,7 +161,7 @@ a {
 .bn-kpi-green  { color: var(--bn-green); }
 .bn-kpi-blue   { color: var(--bn-blue); }
 
-/* ---------- Tables ---------- */
+
 .table.bn-table {
   --bs-table-bg: var(--bn-black-card);
   --bs-table-color: var(--bn-text);
@@ -187,7 +177,7 @@ a {
   box-shadow: inset 3px 0 0 var(--bn-gold);
 }
 
-/* ---------- Buttons: ripple ---------- */
+
 .btn {
   position: relative;
   overflow: hidden;
@@ -212,7 +202,7 @@ a {
   }
 }
 
-/* ---------- Custom cursor (desktop, fine pointer only) ---------- */
+
 body.bn-cursor-active,
 body.bn-cursor-active a,
 body.bn-cursor-active button,
@@ -246,14 +236,14 @@ body.bn-cursor-active select {
   opacity: 0.6;
 }
 
-/* ---------- Badges (status) ---------- */
+
 .badge.bn-status-pendente     { background-color: #4a4a5a; }
 .badge.bn-status-em_preparo   { background-color: var(--bn-blue); color: #001b26; }
 .badge.bn-status-em_transito  { background-color: var(--bn-gold); color: #241d00; }
 .badge.bn-status-entregue     { background-color: var(--bn-green); color: #002313; }
 .badge.bn-status-cancelado    { background-color: var(--bn-danger); }
 
-/* ---------- Login page ---------- */
+
 .bn-login-wrapper {
   position: relative;
   overflow: hidden;
@@ -284,7 +274,7 @@ body.bn-cursor-active select {
   box-shadow: 0 0 40px rgba(245, 197, 24, 0.06);
 }
 
-/* ---------- Forms ---------- */
+
 .form-control,
 .form-select {
   background-color: var(--bn-black-soft);
@@ -314,7 +304,7 @@ body.bn-cursor-active select {
   color: #1a1400;
 }
 
-/* ---------- Map ---------- */
+
 #bn-tracking-map {
   height: 480px;
   border-radius: 12px;
@@ -367,13 +357,13 @@ body.bn-cursor-active select {
   transform: rotate(-45deg);
 }
 
-/* ---------- Charts (Chart.js canvases) ---------- */
+
 .bn-chart-wrap {
   position: relative;
   height: 220px;
 }
 
-/* ---------- Skeleton loaders ---------- */
+
 .bn-skeleton {
   display: inline-block;
   width: 100%;
@@ -393,7 +383,7 @@ body.bn-cursor-active select {
   }
 }
 
-/* ---------- Pulsing status dot (entregadores) ---------- */
+
 .bn-status-dot {
   display: inline-block;
   width: 8px;
@@ -431,5 +421,5 @@ body.bn-cursor-active select {
   }
 }
 
-/* ---------- Utility ---------- */
+
 .text-bn-muted { color: var(--bn-text-muted); }

@@ -1,11 +1,5 @@
 <?php
-/**
- * No-auth mobile GPS sender page. Opened directly on the driver's phone
- * via an ngrok HTTPS link: /tracker-mobile.php?driver_id=X
- *
- * Deliberately does NOT require_login() — the driver is not an admin
- * user and authenticates implicitly by having the unique link.
- */
+
 header('ngrok-skip-browser-warning: true');
 require_once __DIR__ . '/../config/db.php';
 

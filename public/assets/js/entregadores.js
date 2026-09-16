@@ -7,7 +7,7 @@ const STATUS_LABELS = {
     em_entrega: 'Em Entrega',
     offline: 'Offline',
 };
-// Only "live" states pulse — offline is intentionally static.
+
 const STATUS_DOT_CLASS = {
     disponivel: 'bn-status-dot bn-status-dot--pulse-green',
     em_entrega: 'bn-status-dot bn-status-dot--pulse-blue',

@@ -2,7 +2,7 @@ import { apiGet } from './api.js';
 import { byId, escapeHtml, showToast } from './dom.js';
 const POLL_INTERVAL_MS = 3000;
 const SELECT_DEBOUNCE_MS = 250;
-const DEFAULT_CENTER = [-23.5505, -46.6333]; // São Paulo, SP
+const DEFAULT_CENTER = [-23.5505, -46.6333]; 
 let map = null;
 let routeLine = null;
 let currentMarker = null;
@@ -10,8 +10,7 @@ let destinationMarker = null;
 let destinationLine = null;
 let pollTimer;
 let selectDebounceTimer;
-// A dark tile set (CartoDB, free, no API key) so the map blends with
-// the rest of the dashboard instead of a bright default OSM style.
+
 const DARK_TILE_URL = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
 const DARK_TILE_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';
 const PULSE_MARKER_ICON = L.divIcon({
@@ -193,8 +192,8 @@ function bindEvents() {
     const select = byId('tracking-entregador-select');
     if (select) {
         select.addEventListener('change', () => {
-            // Debounces the polling trigger itself (e.g. rapid arrow-key
-            // cycling through options) — the GSAP layer is untouched here.
+            
+            
             window.clearTimeout(selectDebounceTimer);
             selectDebounceTimer = window.setTimeout(() => {
                 if (select.value === '') {
@@ -216,9 +215,9 @@ export async function init() {
 export function cleanup() {
     window.clearTimeout(selectDebounceTimer);
     stopPolling();
-    // #bn-tracking-map is about to be removed from the DOM by the SPA
-    // content swap. Without tearing the Leaflet instance down, a later
-    // visit to this page would reuse a map bound to a detached node.
+    
+    
+    
     if (map !== null) {
         map.remove();
         map = null;

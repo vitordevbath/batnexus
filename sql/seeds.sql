@@ -1,25 +1,14 @@
--- ============================================================
--- BatNexus — Seed Data (realistic demo dataset)
--- Run after schema.sql. Assumes a fresh, empty database
--- (AUTO_INCREMENT starts at 1).
---
--- IMPORTANT: after importing this file, run `php sql/seed_admin.php`
--- once to set a real bcrypt hash for the admin user (admin/admin123).
--- The placeholder below is NOT a valid hash on purpose.
--- ============================================================
+
+
 USE batnexus_db;
 
--- ------------------------------------------------------------
--- users
--- ------------------------------------------------------------
+
 INSERT INTO users (username, password_hash, nome, email, cargo, ativo) VALUES
 ('admin',        '$2y$10$placeholderplaceholderplaceholderplaceholderplaceholde', 'Vitor Costa',      'admin@batnexus.com',   'administrador', 1),
 ('joao.silva',   '$2y$10$placeholderplaceholderplaceholderplaceholderplaceholde', 'João Silva',        'joao.silva@batnexus.com', 'entregador', 1),
 ('maria.souza',  '$2y$10$placeholderplaceholderplaceholderplaceholderplaceholde', 'Maria Souza',       'maria.souza@batnexus.com', 'entregador', 1);
 
--- ------------------------------------------------------------
--- clientes
--- ------------------------------------------------------------
+
 INSERT INTO clientes (nome, documento, email, telefone, endereco, cidade, estado, segmento, ativo) VALUES
 ('Mercado Bom Preço Ltda',      '12.345.678/0001-90', 'contato@bompreco.com',   '(11) 4002-8922', 'Av. Paulista, 1000',        'São Paulo',   'SP', 'varejo',    1),
 ('TechForte Indústria S.A.',    '23.456.789/0001-01', 'compras@techforte.com',  '(11) 3555-1010', 'Rua das Indústrias, 500',   'Guarulhos',   'SP', 'industria', 1),
@@ -28,9 +17,7 @@ INSERT INTO clientes (nome, documento, email, telefone, endereco, cidade, estado
 ('Farmácia Vida Plena',         '56.789.012/0001-34', 'contato@vidaplena.com',  '(11) 4333-4040', 'Rua Vergueiro, 800',        'São Paulo',   'SP', 'varejo',    1),
 ('Distribuidora Nova Era',      '67.890.123/0001-45', 'vendas@novaera.com',     '(11) 3444-5050', 'Av. Marginal, 3000',        'Osasco',      'SP', 'industria', 1);
 
--- ------------------------------------------------------------
--- entregadores
--- ------------------------------------------------------------
+
 INSERT INTO entregadores (user_id, nome, cpf, telefone, veiculo, placa, status, ativo) VALUES
 (2, 'João Silva',      '111.222.333-44', '(11) 98888-1111', 'moto',  'ABC1D23', 'em_entrega', 1),
 (3, 'Maria Souza',     '222.333.444-55', '(11) 98888-2222', 'carro', 'DEF4E56', 'disponivel', 1),
@@ -38,9 +25,7 @@ INSERT INTO entregadores (user_id, nome, cpf, telefone, veiculo, placa, status, 
 (NULL, 'Ana Ribeiro',   '444.555.666-77', '(11) 98888-4444', 'bike',  NULL,      'disponivel', 1),
 (NULL, 'Pedro Alves',   '555.666.777-88', '(11) 98888-5555', 'moto',  'JKL0G12', 'em_entrega', 1);
 
--- ------------------------------------------------------------
--- pedidos  (coordenadas em torno da região central de São Paulo)
--- ------------------------------------------------------------
+
 INSERT INTO pedidos (cliente_id, entregador_id, status, valor_total, endereco_entrega, destino_lat, destino_lng, data_pedido, data_saida, data_entrega, observacoes, ativo) VALUES
 (1, 1, 'em_transito', 245.90, 'Av. Paulista, 1578 - São Paulo/SP',      -23.5613, -46.6560, '2026-08-12 09:15:00', '2026-08-12 09:40:00', NULL,                  'Entregar na portaria',        1),
 (2, 2, 'entregue',    1899.00,'Rua das Indústrias, 480 - Guarulhos/SP', -23.4543, -46.5339, '2026-08-11 14:00:00', '2026-08-11 14:20:00', '2026-08-11 15:05:00', NULL,                          1),
@@ -55,9 +40,7 @@ INSERT INTO pedidos (cliente_id, entregador_id, status, valor_total, endereco_en
 (5, 2, 'entregue',    58.00,  'Rua Vergueiro, 700 - São Paulo/SP',      -23.5695, -46.6370, '2026-08-07 15:30:00', '2026-08-07 15:45:00', '2026-08-07 16:10:00', NULL,                          1),
 (6, NULL,'pendente',  2200.00,'Av. Marginal, 3100 - Osasco/SP',         -23.5310, -46.7940, '2026-08-13 09:30:00', NULL,                  NULL,                  NULL,                          1);
 
--- ------------------------------------------------------------
--- pedido demo — rota real Casa -> Faculdade (Campo Mourão/PR)
--- ------------------------------------------------------------
+
 INSERT INTO pedidos (
   cliente_id, entregador_id, status,
   endereco_entrega, destino_lat, destino_lng,
@@ -71,9 +54,7 @@ INSERT INTO pedidos (
   'Rota demo: Casa → Faculdade — Campo Mourão'
 );
 
--- ------------------------------------------------------------
--- pedido_items
--- ------------------------------------------------------------
+
 INSERT INTO pedido_items (pedido_id, produto, quantidade, valor_unitario) VALUES
 (1, 'Cesta básica premium', 5, 45.00),
 (1, 'Água mineral (fardo)', 2, 10.45),
@@ -93,9 +74,7 @@ INSERT INTO pedido_items (pedido_id, produto, quantidade, valor_unitario) VALUES
 (11, 'Máscara cirúrgica (caixa)', 2, 12.45),
 (12, 'Kit ferramentas industriais', 12, 130.00);
 
--- ------------------------------------------------------------
--- rastreamento_gps  (pings simulados para pedidos em trânsito)
--- ------------------------------------------------------------
+
 INSERT INTO rastreamento_gps (entregador_id, pedido_id, latitude, longitude, accuracy, timestamp_gps) VALUES
 (1, 1, -23.5505, -46.6333, 8.0, '2026-08-13 09:41:00'),
 (1, 1, -23.5540, -46.6410, 6.5, '2026-08-13 09:44:00'),
@@ -106,9 +85,7 @@ INSERT INTO rastreamento_gps (entregador_id, pedido_id, latitude, longitude, acc
 (5, 10,-23.4600, -46.5400, 10.0,'2026-08-13 09:01:00'),
 (5, 10,-23.4590, -46.5360, 7.4, '2026-08-13 09:04:00');
 
--- ------------------------------------------------------------
--- security_logs
--- ------------------------------------------------------------
+
 INSERT INTO security_logs (event_type, user_id, username_tentativa, ip_address, detail, created_at) VALUES
 ('login_success', 1, NULL,      '192.168.0.10', 'Login bem-sucedido via painel',        '2026-08-13 07:30:00'),
 ('login_failed',  NULL, 'admin','203.0.113.55', 'Senha incorreta (3ª tentativa)',        '2026-08-13 07:28:10'),

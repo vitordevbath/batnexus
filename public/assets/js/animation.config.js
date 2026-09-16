@@ -1,9 +1,4 @@
-/**
- * Typed animation constants for the whole UI layer. No magic numbers
- * or ease strings live inline in motion.ts / counter.ts / cursor.ts /
- * particles.ts / sound.ts / sidebar.ts — everything is defined once,
- * here, and imported.
- */
+
 export const ANIMATION_DURATION = {
     instant: 0.15,
     fast: 0.25,
@@ -46,10 +41,10 @@ export const RIPPLE = {
 export const COUNTER = {
     durationMs: 1200,
     easing: 'easeOutExpo',
-    // A divisor, not a boolean: 100 preserves 2 decimals for currency
-    // counters. Formatters still round on their own too (formatCurrencyBRL
-    // via Intl, integer counters via Math.round), so this only controls
-    // how granular the tween looks mid-animation, not final correctness.
+    
+    
+    
+    
     round: 100,
 };
 export const TOAST_SPRING = {

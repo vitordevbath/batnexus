@@ -1,18 +1,10 @@
-/**
- * Shared API/domain types. PDO returns DECIMAL columns as numeric
- * strings (to preserve precision), so monetary/coordinate fields are
- * typed as `string` and converted with Number() at the point of use.
- */
-
 export interface ApiResponse<T> {
     success: boolean;
     message: string;
     data?: T;
 }
-
 export type PedidoStatus = 'pendente' | 'em_preparo' | 'em_transito' | 'entregue' | 'cancelado';
 export type EntregadorStatus = 'disponivel' | 'em_entrega' | 'offline';
-
 export interface Cliente {
     id: number;
     nome: string;
@@ -27,7 +19,6 @@ export interface Cliente {
     created_at: string;
     updated_at: string;
 }
-
 export interface Entregador {
     id: number;
     user_id: number | null;
@@ -41,7 +32,6 @@ export interface Entregador {
     created_at: string;
     updated_at: string;
 }
-
 export interface Pedido {
     pedido_id: number;
     status: PedidoStatus;
@@ -62,23 +52,12 @@ export interface Pedido {
     entregador_telefone: string | null;
     entregador_status: EntregadorStatus | null;
 }
-
 export interface PedidoItemInput {
     produto: string;
     quantidade: number;
     valor_unitario: number;
 }
-
-export type SecurityEventType =
-    | 'login_success'
-    | 'login_failed'
-    | 'logout'
-    | 'crud_create'
-    | 'crud_update'
-    | 'crud_delete'
-    | 'access_denied'
-    | 'honeypot_probe';
-
+export type SecurityEventType = 'login_success' | 'login_failed' | 'logout' | 'crud_create' | 'crud_update' | 'crud_delete' | 'access_denied' | 'honeypot_probe';
 export interface SecurityLog {
     id: number;
     event_type: SecurityEventType;
@@ -88,20 +67,23 @@ export interface SecurityLog {
     detail: string | null;
     created_at: string;
 }
-
 export interface SecurityLogsData {
     logs: SecurityLog[];
-    hourly: Array<{ hour_bucket: string; total: number }>;
-    ip_frequency: Array<{ ip_address: string; total: number }>;
+    hourly: Array<{
+        hour_bucket: string;
+        total: number;
+    }>;
+    ip_frequency: Array<{
+        ip_address: string;
+        total: number;
+    }>;
     failed_login_alert: boolean;
     failed_login_count_last_hour: number;
 }
-
 export interface TrackingRoutePoint {
     lat: number;
     lng: number;
 }
-
 export interface TrackingData {
     distance_traveled: number;
     distance_remaining: number;
@@ -116,12 +98,6 @@ export interface TrackingData {
     entregador_nome: string;
     is_self: boolean;
 }
-
-/**
- * Payload returned by dashboard.php's SPA branch (?spa=1): the
- * server-rendered HTML fragment for a module plus its page title,
- * wrapped in the same ApiResponse<T> envelope as every other endpoint.
- */
 export interface SpaPagePayload {
     page: string;
     title: string;

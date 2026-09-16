@@ -20,12 +20,7 @@ function positionIndicator() {
         ease: SIDEBAR_ANIM.indicatorEase,
     });
 }
-/**
- * Tooltips only make sense once the label text is hidden (collapsed
- * rail mode) — while expanded, a native `title` tooltip would just
- * duplicate the visible label, so the attributes are added/removed
- * entirely rather than toggled some other way.
- */
+
 function applyTooltips(aside, enable) {
     aside.querySelectorAll('.bn-nav-link').forEach((link) => {
         if (enable) {

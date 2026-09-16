@@ -1,8 +1,5 @@
 <?php
-/**
- * Displays a QR code for the mobile tracker using QRServer's public API.
- * Through ngrok, HTTP_HOST contains the active *.ngrok-free.app host.
- */
+
 $driverId = filter_input(INPUT_GET, 'driver_id', FILTER_VALIDATE_INT);
 if ($driverId === false || $driverId === null || $driverId < 1) {
     $driverId = 1;

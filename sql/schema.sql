@@ -1,8 +1,5 @@
--- ============================================================
--- BatNexus — Full Database Schema
--- Database: batnexus_db
--- Engine: InnoDB | Charset: utf8mb4
--- ============================================================
+
+
 
 CREATE DATABASE IF NOT EXISTS batnexus_db
   CHARACTER SET utf8mb4
@@ -12,9 +9,7 @@ USE batnexus_db;
 
 SET FOREIGN_KEY_CHECKS = 0;
 
--- ------------------------------------------------------------
--- users — admin/operator accounts (bcrypt passwords)
--- ------------------------------------------------------------
+
 DROP TABLE IF EXISTS users;
 CREATE TABLE users (
   id            INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -30,9 +25,7 @@ CREATE TABLE users (
   UNIQUE KEY uq_users_email (email)
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- clientes — client companies
--- ------------------------------------------------------------
+
 DROP TABLE IF EXISTS clientes;
 CREATE TABLE clientes (
   id            INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -50,9 +43,7 @@ CREATE TABLE clientes (
   KEY idx_clientes_ativo (ativo)
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- entregadores — delivery drivers (optionally linked to a user)
--- ------------------------------------------------------------
+
 DROP TABLE IF EXISTS entregadores;
 CREATE TABLE entregadores (
   id            INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -73,9 +64,7 @@ CREATE TABLE entregadores (
     ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- pedidos — orders (links cliente + entregador)
--- ------------------------------------------------------------
+
 DROP TABLE IF EXISTS pedidos;
 CREATE TABLE pedidos (
   id              INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -108,9 +97,7 @@ CREATE TABLE pedidos (
   CONSTRAINT chk_pedidos_valor_positivo CHECK (valor_total >= 0)
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- pedido_items — order line items
--- ------------------------------------------------------------
+
 DROP TABLE IF EXISTS pedido_items;
 CREATE TABLE pedido_items (
   id              INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -126,9 +113,7 @@ CREATE TABLE pedido_items (
     ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- rastreamento_gps — GPS pings per driver
--- ------------------------------------------------------------
+
 DROP TABLE IF EXISTS rastreamento_gps;
 CREATE TABLE rastreamento_gps (
   id              BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -149,9 +134,7 @@ CREATE TABLE rastreamento_gps (
     ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- security_logs — system event logs
--- ------------------------------------------------------------
+
 DROP TABLE IF EXISTS security_logs;
 CREATE TABLE security_logs (
   id            BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

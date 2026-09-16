@@ -1,12 +1,7 @@
 import { apiGet } from './api.js';
 import { byId } from './dom.js';
 import { pageTransitionOut, pageTransitionIn, staggerCardsIn, staggerRowsIn, scrollContentToTop } from './motion.js';
-/**
- * Mirrors the $allowedPages whitelist already enforced server-side in
- * dashboard.php. Duplicated by necessity (PHP and TS are separate
- * runtimes) rather than by accident — this replaces the page-key map
- * that used to live in footer.php's per-page <script> selection.
- */
+
 const MODULE_LOADERS = {
     overview: () => import('./dashboard.js'),
     pedidos: () => import('./pedidos.js'),
@@ -23,11 +18,7 @@ let isNavigating = false;
 function isAllowedPage(value) {
     return Object.prototype.hasOwnProperty.call(MODULE_LOADERS, value);
 }
-/**
- * Navigating away while a modal or the mobile offcanvas is open would
- * otherwise leave orphaned .modal-backdrop elements and a stuck
- * body scroll-lock once #bn-main-content is replaced.
- */
+
 function closeOpenOverlays() {
     document.querySelectorAll('.modal.show').forEach((modalEl) => {
         bootstrap.Modal.getOrCreateInstance(modalEl).hide();
@@ -67,9 +58,9 @@ export async function navigateTo(page, options) {
             pageTransitionOut(mainEl),
         ]);
         if (!res.success || res.data === undefined) {
-            // Session expired, or something went wrong server-side: a real
-            // navigation lets dashboard.php's normal require_login()/whitelist
-            // logic take over exactly as it would on a fresh page load.
+            
+            
+            
             window.location.href = `/dashboard.php?page=${encodeURIComponent(page)}`;
             return;
         }

@@ -1,10 +1,6 @@
 import { PARTICLES } from './animation.config.js';
 import { getCssVar } from './dom.js';
-/**
- * Ambient drifting-dot background for the login page. Plain canvas +
- * requestAnimationFrame, no library — skipped entirely under
- * prefers-reduced-motion.
- */
+
 export function initParticles(canvas) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         return;

@@ -1,13 +1,8 @@
--- ============================================================
--- BatNexus — Stored Procedures
--- ============================================================
+
+
 USE batnexus_db;
 
--- ------------------------------------------------------------
--- sp_get_pedidos_paginados
--- Retorna pedidos paginados (com dados de cliente/entregador),
--- opcionalmente filtrados por status.
--- ------------------------------------------------------------
+
 DROP PROCEDURE IF EXISTS sp_get_pedidos_paginados;
 
 DELIMITER $$
@@ -34,12 +29,7 @@ END$$
 
 DELIMITER ;
 
--- ------------------------------------------------------------
--- sp_dashboard_metrics
--- Retorna as métricas consolidadas do dashboard principal:
--- total de pedidos, faturamento, ticket médio, entregadores
--- ativos e tempo médio de entrega.
--- ------------------------------------------------------------
+
 DROP PROCEDURE IF EXISTS sp_dashboard_metrics;
 
 DELIMITER $$
@@ -57,13 +47,7 @@ END$$
 
 DELIMITER ;
 
--- ------------------------------------------------------------
--- sp_registrar_pedido
--- Cria um pedido junto com seus itens em uma única transação,
--- recalculando o valor_total a partir dos itens informados via
--- tabela temporária (chamada em duas etapas pelo PHP: cria o
--- pedido e insere itens, depois atualiza o total).
--- ------------------------------------------------------------
+
 DROP PROCEDURE IF EXISTS sp_atualizar_total_pedido;
 
 DELIMITER $$

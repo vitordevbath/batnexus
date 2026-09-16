@@ -1,16 +1,8 @@
--- ============================================================
--- BatNexus — Triggers
--- ============================================================
+
+
 USE batnexus_db;
 
--- ------------------------------------------------------------
--- trg_positive_values
--- Garante que valor_total de pedidos nunca fique negativo em UPDATE.
--- Se o app tentar gravar um valor negativo, o trigger corrige para 0
--- e a alteração é registrada como anômala (SIGNAL não é usado aqui
--- para não quebrar operações em lote; preferimos saneamento silencioso
--- + o log de auditoria fica a cargo da camada PHP).
--- ------------------------------------------------------------
+
 DROP TRIGGER IF EXISTS trg_positive_values;
 
 DELIMITER $$
@@ -34,10 +26,7 @@ END$$
 
 DELIMITER ;
 
--- ------------------------------------------------------------
--- trg_pedido_items_positive
--- Mesmo princípio para itens de pedido (quantidade/valor_unitario).
--- ------------------------------------------------------------
+
 DROP TRIGGER IF EXISTS trg_pedido_items_positive;
 
 DELIMITER $$

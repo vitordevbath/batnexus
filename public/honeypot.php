@@ -1,10 +1,5 @@
 <?php
-/**
- * Reached only via trap.php after a honeypot route is probed. No auth
- * check, no text, no explanation, no way back — the silence is
- * intentional. Pure canvas 2D, zero external libraries, so it runs
- * with no build step and no dependency on anything else in the app.
- */
+
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">

@@ -1,23 +1,13 @@
-/**
- * Minimal ambient declarations for the subset of GSAP 3 (core +
- * ScrollTrigger + ScrollToPlugin) used across the animation layer.
- * Loaded globally via CDN (no npm/@types), matching the existing
- * bootstrap.d.ts / leaflet.d.ts pattern: only what is actually called
- * is declared, so strict mode and "zero any" stay honest.
- */
 type GSAPTarget = string | Element | Element[] | NodeListOf<Element> | Window;
-
 interface GSAPStaggerVars {
     each?: number;
     amount?: number;
     from?: 'start' | 'end' | 'center' | 'edges' | 'random';
 }
-
 interface GSAPScrollToVars {
     y?: number | string;
     x?: number | string;
 }
-
 interface GSAPTweenVars {
     opacity?: number;
     x?: number | string;
@@ -34,11 +24,9 @@ interface GSAPTweenVars {
     onStart?: () => void;
     onComplete?: () => void;
 }
-
 interface GSAPTween {
     kill(): void;
 }
-
 declare namespace gsap {
     function to(target: GSAPTarget, vars: GSAPTweenVars): GSAPTween;
     function from(target: GSAPTarget, vars: GSAPTweenVars): GSAPTween;
@@ -47,7 +35,6 @@ declare namespace gsap {
     function quickTo(target: GSAPTarget, property: string, vars: GSAPTweenVars): (value: number) => void;
     function registerPlugin(...plugins: unknown[]): void;
 }
-
 interface ScrollTriggerVars {
     trigger: GSAPTarget;
     start?: string;
@@ -55,13 +42,10 @@ interface ScrollTriggerVars {
     onEnter?: () => void;
     onLeaveBack?: () => void;
 }
-
 interface ScrollTriggerInstance {
     kill(): void;
 }
-
 declare const ScrollTrigger: {
     create(vars: ScrollTriggerVars): ScrollTriggerInstance;
 };
-
 declare const ScrollToPlugin: unknown;

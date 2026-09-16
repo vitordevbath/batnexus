@@ -2,10 +2,7 @@
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../config/auth.php';
 
-// SPA navigation (router.ts) requests this same URL with &spa=1 and a
-// fetch() call instead of a full page load, and expects the standard
-// {success, message, data} envelope instead of an unauthenticated
-// redirect — so it can hard-fallback to a real navigation itself.
+
 $isSpaRequest = ($_GET['spa'] ?? '') === '1';
 
 if ($isSpaRequest) {

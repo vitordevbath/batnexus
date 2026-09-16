@@ -2,10 +2,7 @@ import { CURSOR, ANIMATION_DURATION, ANIMATION_EASE } from './animation.config.j
 import { getCssVar } from './dom.js';
 const HOVER_TARGET_SELECTOR = 'a, button, .btn, .bn-nav-link';
 let initialized = false;
-/**
- * Custom gold cursor dot + lagging trail, desktop-only (fine pointer,
- * no reduced-motion preference). Never invoked on tracker-mobile.php.
- */
+
 export function initCursor() {
     if (initialized) {
         return;
@@ -45,9 +42,9 @@ export function initCursor() {
         setTrailX(event.clientX);
         setTrailY(event.clientY);
     });
-    // Scale is driven through GSAP (not a CSS class) because quickTo
-    // already owns this element's `transform` for x/y — a CSS class
-    // toggling `transform: scale()` would just be clobbered by it.
+    
+    
+    
     const setTrailScale = gsap.quickTo(trail, 'scale', { duration: ANIMATION_DURATION.fast, ease: ANIMATION_EASE.standard });
     document.addEventListener('mousedown', () => setTrailScale(0.8));
     document.addEventListener('mouseup', () => setTrailScale(1));

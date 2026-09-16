@@ -1,13 +1,8 @@
--- ============================================================
--- BatNexus — Functions
--- ============================================================
+
+
 USE batnexus_db;
 
--- ------------------------------------------------------------
--- fn_duracao_entrega(pedido_id)
--- Retorna a duração da entrega em minutos (data_entrega - data_pedido).
--- Retorna NULL se o pedido não existir ou ainda não tiver sido entregue.
--- ------------------------------------------------------------
+
 DROP FUNCTION IF EXISTS fn_duracao_entrega;
 
 DELIMITER $$
@@ -38,11 +33,7 @@ END$$
 
 DELIMITER ;
 
--- ------------------------------------------------------------
--- fn_status_label
--- Traduz o status técnico do pedido para um rótulo amigável em PT-BR,
--- usado nas listagens e no white-label preview.
--- ------------------------------------------------------------
+
 DROP FUNCTION IF EXISTS fn_status_label;
 
 DELIMITER $$

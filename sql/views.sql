@@ -1,12 +1,8 @@
--- ============================================================
--- BatNexus — Views & CTEs
--- ============================================================
+
+
 USE batnexus_db;
 
--- ------------------------------------------------------------
--- vw_pedidos_completo
--- JOIN pedidos + clientes + entregadores, pronto para listagem
--- ------------------------------------------------------------
+
 DROP VIEW IF EXISTS vw_pedidos_completo;
 
 CREATE VIEW vw_pedidos_completo AS
@@ -34,16 +30,12 @@ INNER JOIN clientes c      ON c.id = p.cliente_id
 LEFT JOIN entregadores e   ON e.id = p.entregador_id
 WHERE p.ativo = 1;
 
--- ------------------------------------------------------------
--- vw_dashboard_summary
--- Usa CTEs para limpar e consolidar dados brutos de pedidos
--- em métricas prontas para o dashboard.
--- ------------------------------------------------------------
+
 DROP VIEW IF EXISTS vw_dashboard_summary;
 
 CREATE VIEW vw_dashboard_summary AS
 WITH pedidos_validos AS (
-  -- limpa registros inativos e normaliza valores nulos
+  
   SELECT
     id,
     status,
@@ -56,7 +48,7 @@ WITH pedidos_validos AS (
   WHERE ativo = 1
 ),
 por_status AS (
-  -- consolida contagem e faturamento por status
+  
   SELECT
     status,
     COUNT(*)            AS total_pedidos,
@@ -65,7 +57,7 @@ por_status AS (
   GROUP BY status
 ),
 entregas_concluidas AS (
-  -- calcula tempo médio de entrega (minutos) apenas para pedidos entregues
+  
   SELECT
     AVG(TIMESTAMPDIFF(MINUTE, data_pedido, data_entrega)) AS tempo_medio_entrega_min
   FROM pedidos_validos
@@ -79,11 +71,7 @@ SELECT
 FROM por_status ps
 CROSS JOIN entregas_concluidas ec;
 
--- ------------------------------------------------------------
--- vw_entregadores_ativos
--- Lista rápida de entregadores disponíveis/em entrega com
--- último ping de GPS conhecido.
--- ------------------------------------------------------------
+
 DROP VIEW IF EXISTS vw_entregadores_ativos;
 
 CREATE VIEW vw_entregadores_ativos AS

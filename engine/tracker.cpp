@@ -1,24 +1,5 @@
-// BatNexus — GPS Tracking Engine
-//
-// Reads a JSON payload describing a driver's GPS breadcrumb trail and a
-// delivery destination, computes distance/speed/ETA using the Haversine
-// formula, and writes a JSON result to stdout.
-//
-// Input is accepted either as argv[1] or piped through stdin (as PHP
-// calls it via proc_open(), and as shown in the manual testing example:
-// `echo '{...}' | ./tracker`). stdin avoids Windows shell-escaping issues
-// with embedded quotes in the JSON payload.
-//
-// Build: g++ -O2 -o engine/tracker engine/tracker.cpp -lm
-//
-// Input shape:
-//   { "points": [{"lat":.., "lng":.., "timestamp":..}, ...],
-//     "destination": {"lat":.., "lng":..} }
-//
-// Output shape:
-//   { "distance_traveled": <km>, "distance_remaining": <km>,
-//     "avg_speed": <km/h>, "eta_minutes": <int>,
-//     "route_points": [{"lat":.., "lng":..}, ...] }
+
+
 
 #include <cctype>
 #include <cmath>
@@ -32,11 +13,7 @@
 #include <stdexcept>
 #include <memory>
 
-// ------------------------------------------------------------
-// Minimal JSON parser (object / array / string / number / bool / null)
-// Sufficient for the fixed tracker payload shape — no external deps,
-// so the file compiles standalone with a single g++ command.
-// ------------------------------------------------------------
+
 struct JsonValue {
     enum class Type { Null, Bool, Number, String, Array, Object };
     Type type = Type::Null;
@@ -200,13 +177,11 @@ private:
     }
 };
 
-// ------------------------------------------------------------
-// Geodesy
-// ------------------------------------------------------------
+
 struct GpsPoint {
     double lat;
     double lng;
-    long long timestamp; // unix seconds
+    long long timestamp; 
 };
 
 constexpr double EARTH_RADIUS_KM = 6371.0088;
@@ -216,7 +191,7 @@ double toRadians(double degrees) {
     return degrees * PI / 180.0;
 }
 
-// Haversine great-circle distance between two points, in kilometers.
+
 double haversineKm(double lat1, double lng1, double lat2, double lng2) {
     double dLat = toRadians(lat2 - lat1);
     double dLng = toRadians(lng2 - lng1);
@@ -229,9 +204,7 @@ double haversineKm(double lat1, double lng1, double lat2, double lng2) {
     return EARTH_RADIUS_KM * c;
 }
 
-// ------------------------------------------------------------
-// Main
-// ------------------------------------------------------------
+
 std::string readAllStdin() {
     std::ostringstream ss;
     ss << std::cin.rdbuf();
@@ -295,7 +268,7 @@ int main(int argc, char* argv[]) {
     double destLat = destinationJson->find("lat") ? destinationJson->find("lat")->asNumber() : 0.0;
     double destLng = destinationJson->find("lng") ? destinationJson->find("lng")->asNumber() : 0.0;
 
-    // Distance traveled: sum of Haversine distance between consecutive points.
+    
     double distanceTraveledKm = 0.0;
     for (size_t i = 1; i < points.size(); ++i) {
         distanceTraveledKm += haversineKm(points[i - 1].lat, points[i - 1].lng, points[i].lat, points[i].lng);
@@ -304,7 +277,7 @@ int main(int argc, char* argv[]) {
     const GpsPoint& lastPoint = points.back();
     double distanceRemainingKm = haversineKm(lastPoint.lat, lastPoint.lng, destLat, destLng);
 
-    // Average speed: total distance traveled / total elapsed time (hours).
+    
     double avgSpeedKmh = 0.0;
     long long elapsedSeconds = points.back().timestamp - points.front().timestamp;
     if (elapsedSeconds > 0) {
@@ -312,16 +285,16 @@ int main(int argc, char* argv[]) {
         avgSpeedKmh = distanceTraveledKm / elapsedHours;
     }
 
-    // ETA: remaining distance / average speed. -1 signals "unknown"
-    // (not enough data yet) so the frontend can render a placeholder.
+    
+    
     int etaMinutes = -1;
     if (avgSpeedKmh > 0.01) {
         etaMinutes = static_cast<int>(std::round((distanceRemainingKm / avgSpeedKmh) * 60.0));
     }
 
-    // ------------------------------------------------------------
-    // Emit JSON result
-    // ------------------------------------------------------------
+    
+    
+    
     std::ostringstream out;
     out.precision(6);
     out << std::fixed;

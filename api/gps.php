@@ -1,9 +1,5 @@
 <?php
-/**
- * Receives POST from the iPhone tracker page (public/tracker-mobile.php).
- * Deliberately no auth — the driver authenticates implicitly via the
- * unique driver_id link generated from the admin panel.
- */
+
 header('Content-Type: application/json');
 header('ngrok-skip-browser-warning: true');
 require_once __DIR__ . '/../config/db.php';

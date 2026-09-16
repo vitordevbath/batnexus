@@ -25,13 +25,13 @@ async function fetchOverviewData() {
     };
 }
 function computeOverviewMetrics(pedidos, entregadores) {
-    // .reduce() — financial aggregation
+    
     const faturamentoTotal = pedidos.reduce((sum, p) => sum + Number(p.valor_total), 0);
     const totalPedidos = pedidos.length;
     const ticketMedio = totalPedidos > 0 ? faturamentoTotal / totalPedidos : 0;
-    // .filter() — business segmentation by status
+    
     const entregadoresAtivos = entregadores.filter((e) => e.status !== 'offline').length;
-    // Ranking algorithm using a Record<string, number> counter object
+    
     const statusBreakdown = pedidos.reduce((acc, p) => {
         acc[p.status] = (acc[p.status] ?? 0) + 1;
         return acc;
@@ -40,7 +40,7 @@ function computeOverviewMetrics(pedidos, entregadores) {
         acc[p.cliente_nome] = (acc[p.cliente_nome] ?? 0) + Number(p.valor_total);
         return acc;
     }, {});
-    // .map() — data transformation into chart-ready array, then ranked
+    
     const rankingClientes = Object.entries(faturamentoPorCliente)
         .map(([nome, total]) => ({ nome, total }))
         .sort((a, b) => b.total - a.total)
